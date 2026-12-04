@@ -24,6 +24,20 @@ def scene(lesson, nodes, *steps):
     SCENES[lesson] = {"nodes": ns, "steps": out}
 
 
+def story(lesson, about, *steps):
+    """Adds the detailed telling to a scene: what each part is, and for every step the messages in order.
+
+    about: {node id: (what it is, an everyday comparison)}
+    each step: a list of (from, to, tag on the message, words the sender says first or "", is it a reply)
+    """
+    s = SCENES[lesson]
+    for n in s["nodes"]:
+        n["about"] = {"what": about[n["id"]][0], "like": about[n["id"]][1]}
+    assert len(steps) == len(s["steps"]), lesson
+    for step, msgs in zip(s["steps"], steps):
+        step["msgs"] = [{"from": m[0], "to": m[1], "tag": m[2], "say": m[3], "reply": len(m) > 4 and m[4]} for m in msgs]
+
+
 # ---------------- fundamentals
 scene("journey", "u,user,You,0,1; n,cloud,DNS,1,0; l,lb,Load balancer,2,1; s,server,App server,3,1; d,db,Database,4,1",
       ("u n u", "The browser asks DNS for the address behind the name."),
@@ -341,6 +355,77 @@ scene("projects", "p,doc,Pick a project,0,1; b,worker,Build,2,1; t,screen,Test i
       ("b t", "Build the smallest working version first."),
       ("t b", "Break it, find the weak point and improve it."),
       ("t s", "Tick it off when you can demonstrate the result."))
+
+
+# ---------------- detailed stories: messages in order, what each part says, and what each part is
+R = True  # marks a reply
+
+SERVER = ("A computer running a copy of the app. Any of the copies can answer any request.", "One of several identical bank counters.")
+story("lb", {
+    "u": ("People using the app. Each tap or page load sends a request.", "Customers walking into a bank."),
+    "l": ("Receives every request and passes it to a server that is healthy.", "The person at the door who sends you to a free counter."),
+    "a": SERVER, "b": SERVER, "c": SERVER},
+    [("u", "l", "Show me my page", "I want to open the app"),
+     ("l", "a", "Request 1", "A takes the first one"),
+     ("a", "l", "Page ready", "", R),
+     ("l", "u", "Here is your page", "", R),
+     ("l", "b", "Request 2", "The next one goes to B"),
+     ("l", "c", "Request 3", "Then C, and round again")],
+    [("l", "b", "Are you healthy?", "Time for a health check"),
+     ("u", "l", "Next request", "I want another page"),
+     ("l", "a", "You take this", "B is silent, so I skip it"),
+     ("l", "c", "And you take this", "")],
+    [("u", "l", "Many requests", "Lots of us are online"),
+     ("l", "a", "Extra work", "Only A and C are left"),
+     ("l", "c", "Extra work", ""),
+     ("a", "l", "Busy but coping", "Good that I had room to spare", R)],
+    [("b", "l", "I am healthy", "I am back", R),
+     ("u", "l", "New request", ""),
+     ("l", "b", "Welcome back, B", "B can take work again"),
+     ("l", "a", "Finish, no new work", "To update A, I drain it first")])
+
+story("cache", {
+    "u": ("Someone asking the app for a page.", "A customer ordering food."),
+    "a": ("The program that handles the request and decides where to get the data.", "The cook."),
+    "c": ("A small, very fast memory for things that are asked for often.", "Spices kept right next to the stove."),
+    "d": ("The permanent, complete copy of the data. Safe, but slower to ask.", "The big storeroom at the back.")},
+    [("u", "a", "Show product 42", "I open a product page"),
+     ("a", "c", "Got product 42?", "I check the cache first")],
+    [("c", "a", "Yes, here it is", "Hit! I have it", R),
+     ("a", "u", "Product 42", "", R)],
+    [("a", "c", "Got product 7?", "A different product now"),
+     ("c", "a", "No", "Miss: I do not have it", R),
+     ("a", "d", "Send product 7", "So I ask the database"),
+     ("d", "a", "Product 7", "", R),
+     ("a", "c", "Keep a copy", "Next time will be fast")],
+    [("a", "d", "New price for 42", "The price has changed"),
+     ("d", "a", "Saved", "", R),
+     ("a", "c", "Delete product 42", "The old copy is wrong now")],
+    [("u", "a", "Show product 42", ""),
+     ("a", "d", "Send product 42", "Cache is down, I use the database"),
+     ("d", "a", "Here, but slower", "Everyone is asking me now", R),
+     ("a", "u", "Product 42", "", R)])
+
+WORKER = ("A program that takes jobs from the queue and does them in the background.", "A cook picking up the next order slip.")
+story("queue", {
+    "u": ("Someone placing an order.", "A customer at a food counter."),
+    "a": ("Takes the order, saves a job to do later, and answers straight away.", "The cashier."),
+    "q": ("A waiting line of jobs. A job stays until a worker confirms it is done.", "The row of order slips in a kitchen."),
+    "w": WORKER, "x": WORKER},
+    [("u", "a", "Place my order", "I just bought something"),
+     ("a", "q", "Job: send receipt", "I will note the email as a job"),
+     ("q", "a", "Job saved", "", R),
+     ("a", "u", "Order received", "No need to wait for the email", R)],
+    [("w", "q", "Any work?", "I am free"),
+     ("q", "w", "Job 1", "", R),
+     ("x", "q", "Any work?", "I am free too"),
+     ("q", "x", "Job 2", "", R)],
+    [("q", "x", "Job 1 again", "Worker 1 never confirmed it", R),
+     ("x", "q", "Job 1 done", "I finished it")],
+    [("u", "a", "100 orders at once", "The sale has started!"),
+     ("a", "q", "100 jobs", "I just add them to the line"),
+     ("q", "w", "One job", "The line grows, nothing breaks", R),
+     ("w", "q", "Done. Next?", "More workers would clear it faster")])
 
 
 def main() -> None:

@@ -498,35 +498,55 @@
     "kind": "user",
     "label": "Users",
     "x": 0.0,
-    "z": 1.0
+    "z": 1.0,
+    "about": {
+     "what": "People using the app. Each tap or page load sends a request.",
+     "like": "Customers walking into a bank."
+    }
    },
    {
     "id": "l",
     "kind": "lb",
     "label": "Load balancer",
     "x": 1.5,
-    "z": 1.0
+    "z": 1.0,
+    "about": {
+     "what": "Receives every request and passes it to a server that is healthy.",
+     "like": "The person at the door who sends you to a free counter."
+    }
    },
    {
     "id": "a",
     "kind": "server",
     "label": "Server A",
     "x": 3.0,
-    "z": 0.0
+    "z": 0.0,
+    "about": {
+     "what": "A computer running a copy of the app. Any of the copies can answer any request.",
+     "like": "One of several identical bank counters."
+    }
    },
    {
     "id": "b",
     "kind": "server",
     "label": "Server B",
     "x": 3.0,
-    "z": 1.0
+    "z": 1.0,
+    "about": {
+     "what": "A computer running a copy of the app. Any of the copies can answer any request.",
+     "like": "One of several identical bank counters."
+    }
    },
    {
     "id": "c",
     "kind": "server",
     "label": "Server C",
     "x": 3.0,
-    "z": 2.0
+    "z": 2.0,
+    "about": {
+     "what": "A computer running a copy of the app. Any of the copies can answer any request.",
+     "like": "One of several identical bank counters."
+    }
    }
   ],
   "steps": [
@@ -549,7 +569,51 @@
      ]
     ],
     "text": "Requests arrive at one address and are shared among identical servers.",
-    "down": []
+    "down": [],
+    "msgs": [
+     {
+      "from": "u",
+      "to": "l",
+      "tag": "Show me my page",
+      "say": "I want to open the app",
+      "reply": false
+     },
+     {
+      "from": "l",
+      "to": "a",
+      "tag": "Request 1",
+      "say": "A takes the first one",
+      "reply": false
+     },
+     {
+      "from": "a",
+      "to": "l",
+      "tag": "Page ready",
+      "say": "",
+      "reply": true
+     },
+     {
+      "from": "l",
+      "to": "u",
+      "tag": "Here is your page",
+      "say": "",
+      "reply": true
+     },
+     {
+      "from": "l",
+      "to": "b",
+      "tag": "Request 2",
+      "say": "The next one goes to B",
+      "reply": false
+     },
+     {
+      "from": "l",
+      "to": "c",
+      "tag": "Request 3",
+      "say": "Then C, and round again",
+      "reply": false
+     }
+    ]
    },
    {
     "paths": [
@@ -567,6 +631,36 @@
     "text": "Server B fails its health check, so traffic skips it.",
     "down": [
      "b"
+    ],
+    "msgs": [
+     {
+      "from": "l",
+      "to": "b",
+      "tag": "Are you healthy?",
+      "say": "Time for a health check",
+      "reply": false
+     },
+     {
+      "from": "u",
+      "to": "l",
+      "tag": "Next request",
+      "say": "I want another page",
+      "reply": false
+     },
+     {
+      "from": "l",
+      "to": "a",
+      "tag": "You take this",
+      "say": "B is silent, so I skip it",
+      "reply": false
+     },
+     {
+      "from": "l",
+      "to": "c",
+      "tag": "And you take this",
+      "say": "",
+      "reply": false
+     }
     ]
    },
    {
@@ -585,6 +679,36 @@
     "text": "The two left carry more each. Plan spare capacity so they do not overload.",
     "down": [
      "b"
+    ],
+    "msgs": [
+     {
+      "from": "u",
+      "to": "l",
+      "tag": "Many requests",
+      "say": "Lots of us are online",
+      "reply": false
+     },
+     {
+      "from": "l",
+      "to": "a",
+      "tag": "Extra work",
+      "say": "Only A and C are left",
+      "reply": false
+     },
+     {
+      "from": "l",
+      "to": "c",
+      "tag": "Extra work",
+      "say": "",
+      "reply": false
+     },
+     {
+      "from": "a",
+      "to": "l",
+      "tag": "Busy but coping",
+      "say": "Good that I had room to spare",
+      "reply": true
+     }
     ]
    },
    {
@@ -601,7 +725,37 @@
      ]
     ],
     "text": "B recovers and rejoins. For deploys, drain one server at a time.",
-    "down": []
+    "down": [],
+    "msgs": [
+     {
+      "from": "b",
+      "to": "l",
+      "tag": "I am healthy",
+      "say": "I am back",
+      "reply": true
+     },
+     {
+      "from": "u",
+      "to": "l",
+      "tag": "New request",
+      "say": "",
+      "reply": false
+     },
+     {
+      "from": "l",
+      "to": "b",
+      "tag": "Welcome back, B",
+      "say": "B can take work again",
+      "reply": false
+     },
+     {
+      "from": "l",
+      "to": "a",
+      "tag": "Finish, no new work",
+      "say": "To update A, I drain it first",
+      "reply": false
+     }
+    ]
    }
   ]
  },
@@ -612,28 +766,44 @@
     "kind": "user",
     "label": "User",
     "x": 0.0,
-    "z": 1.0
+    "z": 1.0,
+    "about": {
+     "what": "Someone asking the app for a page.",
+     "like": "A customer ordering food."
+    }
    },
    {
     "id": "a",
     "kind": "server",
     "label": "App",
     "x": 1.5,
-    "z": 1.0
+    "z": 1.0,
+    "about": {
+     "what": "The program that handles the request and decides where to get the data.",
+     "like": "The cook."
+    }
    },
    {
     "id": "c",
     "kind": "cache",
     "label": "Cache",
     "x": 3.0,
-    "z": 0.0
+    "z": 0.0,
+    "about": {
+     "what": "A small, very fast memory for things that are asked for often.",
+     "like": "Spices kept right next to the stove."
+    }
    },
    {
     "id": "d",
     "kind": "db",
     "label": "Database",
     "x": 3.0,
-    "z": 2.0
+    "z": 2.0,
+    "about": {
+     "what": "The permanent, complete copy of the data. Safe, but slower to ask.",
+     "like": "The big storeroom at the back."
+    }
    }
   ],
   "steps": [
@@ -646,7 +816,23 @@
      ]
     ],
     "text": "The app asks the cache first.",
-    "down": []
+    "down": [],
+    "msgs": [
+     {
+      "from": "u",
+      "to": "a",
+      "tag": "Show product 42",
+      "say": "I open a product page",
+      "reply": false
+     },
+     {
+      "from": "a",
+      "to": "c",
+      "tag": "Got product 42?",
+      "say": "I check the cache first",
+      "reply": false
+     }
+    ]
    },
    {
     "paths": [
@@ -657,7 +843,23 @@
      ]
     ],
     "text": "Hit: the answer comes from fast memory.",
-    "down": []
+    "down": [],
+    "msgs": [
+     {
+      "from": "c",
+      "to": "a",
+      "tag": "Yes, here it is",
+      "say": "Hit! I have it",
+      "reply": true
+     },
+     {
+      "from": "a",
+      "to": "u",
+      "tag": "Product 42",
+      "say": "",
+      "reply": true
+     }
+    ]
    },
    {
     "paths": [
@@ -669,7 +871,44 @@
      ]
     ],
     "text": "Miss: read the database, then store the answer in the cache.",
-    "down": []
+    "down": [],
+    "msgs": [
+     {
+      "from": "a",
+      "to": "c",
+      "tag": "Got product 7?",
+      "say": "A different product now",
+      "reply": false
+     },
+     {
+      "from": "c",
+      "to": "a",
+      "tag": "No",
+      "say": "Miss: I do not have it",
+      "reply": true
+     },
+     {
+      "from": "a",
+      "to": "d",
+      "tag": "Send product 7",
+      "say": "So I ask the database",
+      "reply": false
+     },
+     {
+      "from": "d",
+      "to": "a",
+      "tag": "Product 7",
+      "say": "",
+      "reply": true
+     },
+     {
+      "from": "a",
+      "to": "c",
+      "tag": "Keep a copy",
+      "say": "Next time will be fast",
+      "reply": false
+     }
+    ]
    },
    {
     "paths": [
@@ -683,7 +922,30 @@
      ]
     ],
     "text": "On a write, update the database and delete the cached copy so it is not stale.",
-    "down": []
+    "down": [],
+    "msgs": [
+     {
+      "from": "a",
+      "to": "d",
+      "tag": "New price for 42",
+      "say": "The price has changed",
+      "reply": false
+     },
+     {
+      "from": "d",
+      "to": "a",
+      "tag": "Saved",
+      "say": "",
+      "reply": true
+     },
+     {
+      "from": "a",
+      "to": "c",
+      "tag": "Delete product 42",
+      "say": "The old copy is wrong now",
+      "reply": false
+     }
+    ]
    },
    {
     "paths": [
@@ -696,6 +958,36 @@
     "text": "If the cache dies, everything hits the database. Plan for it.",
     "down": [
      "c"
+    ],
+    "msgs": [
+     {
+      "from": "u",
+      "to": "a",
+      "tag": "Show product 42",
+      "say": "",
+      "reply": false
+     },
+     {
+      "from": "a",
+      "to": "d",
+      "tag": "Send product 42",
+      "say": "Cache is down, I use the database",
+      "reply": false
+     },
+     {
+      "from": "d",
+      "to": "a",
+      "tag": "Here, but slower",
+      "say": "Everyone is asking me now",
+      "reply": true
+     },
+     {
+      "from": "a",
+      "to": "u",
+      "tag": "Product 42",
+      "say": "",
+      "reply": true
+     }
     ]
    }
   ]
@@ -800,35 +1092,55 @@
     "kind": "user",
     "label": "User",
     "x": 0.0,
-    "z": 1.0
+    "z": 1.0,
+    "about": {
+     "what": "Someone placing an order.",
+     "like": "A customer at a food counter."
+    }
    },
    {
     "id": "a",
     "kind": "server",
     "label": "App",
     "x": 1.2,
-    "z": 1.0
+    "z": 1.0,
+    "about": {
+     "what": "Takes the order, saves a job to do later, and answers straight away.",
+     "like": "The cashier."
+    }
    },
    {
     "id": "q",
     "kind": "queue",
     "label": "Queue",
     "x": 2.6,
-    "z": 1.0
+    "z": 1.0,
+    "about": {
+     "what": "A waiting line of jobs. A job stays until a worker confirms it is done.",
+     "like": "The row of order slips in a kitchen."
+    }
    },
    {
     "id": "w",
     "kind": "worker",
     "label": "Worker 1",
     "x": 4.0,
-    "z": 0.0
+    "z": 0.0,
+    "about": {
+     "what": "A program that takes jobs from the queue and does them in the background.",
+     "like": "A cook picking up the next order slip."
+    }
    },
    {
     "id": "x",
     "kind": "worker",
     "label": "Worker 2",
     "x": 4.0,
-    "z": 2.0
+    "z": 2.0,
+    "about": {
+     "what": "A program that takes jobs from the queue and does them in the background.",
+     "like": "A cook picking up the next order slip."
+    }
    }
   ],
   "steps": [
@@ -841,7 +1153,37 @@
      ]
     ],
     "text": "The app drops a job in the queue and answers the user at once.",
-    "down": []
+    "down": [],
+    "msgs": [
+     {
+      "from": "u",
+      "to": "a",
+      "tag": "Place my order",
+      "say": "I just bought something",
+      "reply": false
+     },
+     {
+      "from": "a",
+      "to": "q",
+      "tag": "Job: send receipt",
+      "say": "I will note the email as a job",
+      "reply": false
+     },
+     {
+      "from": "q",
+      "to": "a",
+      "tag": "Job saved",
+      "say": "",
+      "reply": true
+     },
+     {
+      "from": "a",
+      "to": "u",
+      "tag": "Order received",
+      "say": "No need to wait for the email",
+      "reply": true
+     }
+    ]
    },
    {
     "paths": [
@@ -855,7 +1197,37 @@
      ]
     ],
     "text": "Workers take jobs when they are free.",
-    "down": []
+    "down": [],
+    "msgs": [
+     {
+      "from": "w",
+      "to": "q",
+      "tag": "Any work?",
+      "say": "I am free",
+      "reply": false
+     },
+     {
+      "from": "q",
+      "to": "w",
+      "tag": "Job 1",
+      "say": "",
+      "reply": true
+     },
+     {
+      "from": "x",
+      "to": "q",
+      "tag": "Any work?",
+      "say": "I am free too",
+      "reply": false
+     },
+     {
+      "from": "q",
+      "to": "x",
+      "tag": "Job 2",
+      "say": "",
+      "reply": true
+     }
+    ]
    },
    {
     "paths": [
@@ -867,6 +1239,22 @@
     "text": "Worker 1 crashes. Its unacknowledged job returns and Worker 2 does it.",
     "down": [
      "w"
+    ],
+    "msgs": [
+     {
+      "from": "q",
+      "to": "x",
+      "tag": "Job 1 again",
+      "say": "Worker 1 never confirmed it",
+      "reply": true
+     },
+     {
+      "from": "x",
+      "to": "q",
+      "tag": "Job 1 done",
+      "say": "I finished it",
+      "reply": false
+     }
     ]
    },
    {
@@ -879,7 +1267,37 @@
      ]
     ],
     "text": "A spike makes the line longer instead of breaking the app. Add workers to drain it.",
-    "down": []
+    "down": [],
+    "msgs": [
+     {
+      "from": "u",
+      "to": "a",
+      "tag": "100 orders at once",
+      "say": "The sale has started!",
+      "reply": false
+     },
+     {
+      "from": "a",
+      "to": "q",
+      "tag": "100 jobs",
+      "say": "I just add them to the line",
+      "reply": false
+     },
+     {
+      "from": "q",
+      "to": "w",
+      "tag": "One job",
+      "say": "The line grows, nothing breaks",
+      "reply": true
+     },
+     {
+      "from": "w",
+      "to": "q",
+      "tag": "Done. Next?",
+      "say": "More workers would clear it faster",
+      "reply": false
+     }
+    ]
    }
   ]
  },

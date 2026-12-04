@@ -38,3 +38,22 @@ def test_messages_never_pass_through_a_broken_part():
 
 def test_the_lesson_api_returns_the_scene(client):
     assert client.get("/api/lessons/cache").json()["scene"]["steps"]
+
+
+STORIES = ("lb", "cache", "queue")
+
+
+@pytest.mark.parametrize("lid", STORIES)
+def test_story_lessons_explain_every_part_and_every_step(lid):
+    s = content.scenes()[lid]
+    assert all(n["about"]["what"] and n["about"]["like"] for n in s["nodes"])
+    ids = {n["id"] for n in s["nodes"]}
+    links = {frozenset(pair) for st in s["steps"] for p in st["paths"] for pair in zip(p, p[1:])}
+    for st in s["steps"]:
+        assert 2 <= len(st["msgs"]) <= 6
+        for m in st["msgs"]:
+            assert m["from"] in ids and m["to"] in ids and m["from"] != m["to"]
+            assert frozenset((m["from"], m["to"])) in links, "a message needs a connection in the picture"
+            assert m["from"] not in st["down"], "a broken part cannot send anything"
+            assert 1 <= len(m["tag"]) <= 22 and len(m["say"]) <= 36  # must fit on a phone
+            assert isinstance(m["reply"], bool)
