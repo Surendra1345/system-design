@@ -91,12 +91,12 @@ export function momentAt(msgs: Message[], clock: number): { index: number; momen
   return { index, moment: { ...m, saying: t < talk, progress: Math.max(0, Math.min(1, (t - talk) / TRAVEL)) } };
 }
 
-/** A box of text, kept inside the picture. */
-function note(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, w: number, h: number, size: number, fill: string, ink: string, edge: string, pointTo?: [number, number]) {
+/** A box of text in the strip kept clear along the top of the picture, with a thin line down to what it belongs to. */
+function note(ctx: CanvasRenderingContext2D, text: string, w: number, size: number, fill: string, ink: string, edge: string, lead: string, to: [number, number]) {
   ctx.font = `600 ${size}px system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   const bw = Math.min(w - 4, ctx.measureText(text).width + 18), bh = size * 2;
-  const bx = Math.max(bw / 2 + 2, Math.min(w - bw / 2 - 2, x)), by = Math.max(bh / 2 + 2, Math.min(h - bh / 2 - 2, y));
-  if (pointTo) { ctx.beginPath(); ctx.moveTo(bx - 7, by + bh / 2); ctx.lineTo(pointTo[0], pointTo[1]); ctx.lineTo(bx + 7, by + bh / 2); ctx.closePath(); ctx.fillStyle = edge; ctx.fill(); }
+  const bx = Math.max(bw / 2 + 2, Math.min(w - bw / 2 - 2, to[0])), by = bh / 2 + 4;
+  ctx.beginPath(); ctx.moveTo(bx, by + bh / 2); ctx.lineTo(to[0], Math.max(by + bh / 2, to[1])); ctx.strokeStyle = lead; ctx.lineWidth = 1.5; ctx.stroke();
   ctx.beginPath();
   if (ctx.roundRect) ctx.roundRect(bx - bw / 2, by - bh / 2, bw, bh, 8); else ctx.rect(bx - bw / 2, by - bh / 2, bw, bh);
   ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = edge; ctx.lineWidth = 2; ctx.stroke();
@@ -105,8 +105,12 @@ function note(ctx: CanvasRenderingContext2D, text: string, x: number, y: number,
 
 export function render(ctx: CanvasRenderingContext2D, data: SceneData, stepIndex: number, view: View, w: number, h: number, time: number, col: Colors, options: RenderOptions = {}): Hit[] {
   const { moment, picked } = options;
-  const pr = makeProjector(data, view, w, h);
   const step = data.steps[stepIndex];
+  const size = w < 520 ? 11 : 13;
+  // story steps keep a strip free at the top for the words, so they never cover a part
+  const strip = step.msgs ? size * 2 + 14 : 0;
+  const fitted = makeProjector(data, view, w, h - strip);
+  const pr = (p: V): V => { const q = fitted(p); return [q[0], q[1] + strip, q[2]]; };
   const at = new Map(data.nodes.map(n => [n.id, [n.x * SPACING, 0.5, n.z * ROW] as V]));
   // the parts that matter right now; everything else fades into the background
   const active = new Set(moment ? [moment.from, moment.to] : step.paths.flat());
@@ -167,7 +171,6 @@ export function render(ctx: CanvasRenderingContext2D, data: SceneData, stepIndex
   items.sort((a, b) => a.depth - b.depth).forEach(i => i.draw());
 
   // labels last, so they are never hidden
-  const size = w < 520 ? 11 : 13;
   ctx.font = `600 ${size}px system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   const wanted = data.nodes.map(n => {
     const [x, , z] = at.get(n.id)!;
@@ -186,15 +189,14 @@ export function render(ctx: CanvasRenderingContext2D, data: SceneData, stepIndex
     ctx.globalAlpha = 1;
   }
 
-  // the words: first the sender speaks, then the message carries its own tag
+  // the words: first the sender speaks, then the message carries its own tag along the top
   if (moment) {
-    const small = w < 520 ? 11 : 13;
     if (moment.saying) {
-      const n = at.get(moment.from)!, head = pr([n[0], 1.6 * grow, n[2]]);
-      note(ctx, moment.say, head[0], head[1] - small * 2.2, w, h, small, col.surface, col.text, "#3B82F6", [head[0], head[1] - 2]);
+      const n = at.get(moment.from)!, head = pr([n[0], 1.5 * grow, n[2]]);
+      note(ctx, moment.say, w, size, col.surface, col.text, "#3B82F6", "#3B82F6", [head[0], head[1]]);
     } else if (carried) {
-      const p = pr(carried);
-      note(ctx, moment.tag, p[0], p[1] - small * 1.9, w, h, small, moment.reply ? REPLY : REQUEST, "#FFFFFF", "#FFFFFF");
+      const p = pr(carried), colour = moment.reply ? REPLY : REQUEST;
+      note(ctx, moment.tag, w, size, colour, "#FFFFFF", "#FFFFFF", colour, [p[0], p[1]]);
     }
   }
   return data.nodes.map(n => {

@@ -78,6 +78,7 @@ export function Scene3D({ data, title, onPlay }: { data: SceneData; title: strin
 
   return (
     <section className="scene card" aria-label={"3D view of " + title}>
+      <p className="scene-caption" aria-live="polite"><b>Step {Math.min(step, last) + 1} of {last + 1}.</b> {s.text}</p>
       <canvas ref={canvas} className="scene-canvas" role="img" aria-label={"3D picture. " + s.text}
         onPointerDown={e => { drag.current = { x: e.clientX, y: e.clientY, moved: 0 }; e.currentTarget.setPointerCapture(e.pointerId); }}
         onPointerMove={e => {
@@ -93,15 +94,6 @@ export function Scene3D({ data, title, onPlay }: { data: SceneData; title: strin
           }
           drag.current = null;
         }} onPointerCancel={() => { drag.current = null; }} />
-      <div className="scene-tools" role="group" aria-label="Camera">
-        <button className="btn sm" onClick={() => turn(-0.35)} aria-label="Turn left">↺</button>
-        <button className="btn sm" onClick={() => turn(0.35)} aria-label="Turn right">↻</button>
-        <button className="btn sm" onClick={() => zoom(1.15)} aria-label="Zoom in">+</button>
-        <button className="btn sm" onClick={() => zoom(0.87)} aria-label="Zoom out">−</button>
-        <button className="btn sm" onClick={() => { view.current = start(); }}>Reset view</button>
-        {s.msgs && !reduced && <button className="btn sm" onClick={() => setHeld(!held)} aria-pressed={held}>{held ? "Play messages" : "Pause messages"}</button>}
-        <span className="muted">Drag to turn. Tap a part to learn what it is.</span>
-      </div>
       <div className="scene-parts" role="group" aria-label="Learn about a part">
         {data.nodes.map(n => <button key={n.id} className="chip" aria-pressed={picked === n.id} onClick={() => setPicked(picked === n.id ? null : n.id)}>{n.label}</button>)}
       </div>
@@ -117,11 +109,11 @@ export function Scene3D({ data, title, onPlay }: { data: SceneData; title: strin
           )}
         </div>
       )}
-      <p className="scene-caption" aria-live="polite"><b>Step {Math.min(step, last) + 1} of {last + 1}.</b> {s.text}</p>
       <div className="scene-nav">
         <button className="btn" disabled={step === 0} onClick={() => go(step - 1)}>Back</button>
         <button className="btn" onClick={() => { if (!auto) { goStep(step >= last ? 0 : step); } setAuto(!auto); }} aria-pressed={auto}>{auto ? "Pause" : "Play all"}</button>
         <button className="btn pri" disabled={step >= last} onClick={() => go(step + 1)}>Next</button>
+        {s.msgs && !reduced && <button className="btn sm" onClick={() => setHeld(!held)} aria-pressed={held}>{held ? "Play messages" : "Pause messages"}</button>}
         {onPlay && <button className="btn" onClick={onPlay}>Now try it yourself</button>}
       </div>
       {s.msgs && (
@@ -136,6 +128,14 @@ export function Scene3D({ data, title, onPlay }: { data: SceneData; title: strin
           ))}
         </ol>
       )}
+      <div className="scene-tools" role="group" aria-label="Camera">
+        <button className="btn sm" onClick={() => turn(-0.35)} aria-label="Turn left">↺</button>
+        <button className="btn sm" onClick={() => turn(0.35)} aria-label="Turn right">↻</button>
+        <button className="btn sm" onClick={() => zoom(1.15)} aria-label="Zoom in">+</button>
+        <button className="btn sm" onClick={() => zoom(0.87)} aria-label="Zoom out">−</button>
+        <button className="btn sm" onClick={() => { view.current = start(); }}>Reset view</button>
+        <span className="muted">Drag to turn. Tap a part to learn what it is.</span>
+      </div>
       <details>
         <summary>All steps as text</summary>
         <ol>{data.steps.map((x, n) => <li key={n}><button className="linklike" onClick={() => go(n)}>{x.text}</button></li>)}</ol>
