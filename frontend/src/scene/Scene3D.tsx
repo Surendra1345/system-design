@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { render, type SceneData, type View } from "./engine";
 
 /** Phones look down more steeply, which spreads the rows apart and leaves room for the labels. */
-const start = (): View => ({ yaw: -0.42, pitch: typeof window !== "undefined" && window.innerWidth < 600 ? 1.05 : 0.7, zoom: 1 });
+const start = (): View => ({ yaw: -0.42, pitch: typeof window !== "undefined" && window.innerWidth < 600 ? 1.05 : 0.85, zoom: 1 });
 const STEP_MS = 4500;
 
 /** A lesson told as a 3D scene: step through it, watch messages move, drag to turn the picture. */

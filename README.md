@@ -36,7 +36,7 @@ The **Start here** page explains what system design is with a food-business anal
 Three lessons (load balancing, caching, queues) have a **Guided path** tab: analogy, why it exists, how it works, the lab, a worked numeric example, variations, failures, alternatives, a design task and proof questions. Content lives in `backend/tools/build_stages.py` (run `python -m tools.build_stages` to rebuild `stages.json`). Proof questions are practice only and award no XP. Use the pilot feedback to decide whether to convert more lessons.
 
 ## 3D view
-Every lesson opens with a **3D view**: the parts of the system drawn as objects on a floor, with messages moving between them, told in 3 to 5 steps. Drag to turn it, or read all steps as text. Scenes live in `backend/tools/build_scenes.py` (run `python -m tools.build_scenes`). The renderer is `frontend/src/scene/engine.ts`, a small canvas renderer with no 3D library.
+Every lesson opens with a **3D view**: the parts of the system drawn as objects on a floor, with messages moving between them, told in 3 to 5 steps. Drag to turn it, or read all steps as text. Scenes live in `backend/tools/build_scenes.py` (run `python -m tools.build_scenes`). Each part looks like what it is (a person, a phone, a server rack with lights, a conveyor belt for a queue); the shapes are in `frontend/src/scene/shapes.ts`. The renderer is `frontend/src/scene/engine.ts`, a small canvas renderer with no 3D library.
 
 ## Concept labs
 
