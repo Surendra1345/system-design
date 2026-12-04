@@ -38,7 +38,7 @@ Three lessons (load balancing, caching, queues) have a **Guided path** tab: anal
 ## 3D view
 Every lesson opens with a **3D view**: the parts of the system drawn as objects on a floor, with messages moving between them, told in 3 to 5 steps. Drag to turn it, or read all steps as text. Scenes live in `backend/tools/build_scenes.py` (run `python -m tools.build_scenes`). Each part looks like what it is (a person, a phone, a server rack with lights, a conveyor belt for a queue); the shapes are in `frontend/src/scene/shapes.ts`. The renderer is `frontend/src/scene/engine.ts`, a small canvas renderer with no 3D library.
 
-Parts not involved in the current step fade back, and tapping a part (or its name under the picture) explains it. Load balancing, Caching and Queues also have a **story** per step: messages move one at a time with a short label, the sender says what it is doing, and the same messages are listed underneath. Other lessons are added with `story(...)` in the scene builder.
+Parts not involved in the current step fade back, and tapping a part (or its name under the picture) explains it. Load balancing, Caching and Queues also have a **story** per step: messages move one at a time with a short label, the sender says what it is doing (both written in a strip along the top, so they cover nothing), and the same messages are listed underneath. Other lessons are added with `story(...)` in the scene builder.
 
 ## Concept labs
 

@@ -499,6 +499,7 @@ textarea { width: 100%; min-height: 200px; font-family: var(--mono); font-size: 
 /* 3D lesson scenes */
 .scene { display: grid; gap: 10px; }
 .scene-canvas { width: 100%; height: clamp(320px, 52vw, 440px); display: block; background: var(--bg-soft); border-radius: 10px; cursor: grab; touch-action: pan-y; }
+@media (max-width: 600px) { .scene-canvas { height: 350px; } }
 .scene-canvas:active { cursor: grabbing; }
 .scene-tools, .scene-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .scene-caption { margin: 0; min-height: 3em; font-size: 1.05rem; }
