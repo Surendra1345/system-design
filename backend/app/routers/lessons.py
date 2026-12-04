@@ -35,6 +35,7 @@ def lesson(lesson_id: str):
     if oc:
         idx = content.lesson_index()
         out["outcomes"] = {"outcomes": oc["outcomes"], "variations": oc["variations"], "prereqs": [{"id": p, "title": idx[p]["title"]} for p in oc["prereqs"]]}
+    out["scene"] = content.scenes().get(lesson_id)
     st = content.stages().get(lesson_id)
     if st:
         out["stages"] = st["stages"]

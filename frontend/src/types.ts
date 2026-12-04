@@ -1,3 +1,4 @@
+import type { SceneData } from "./scene/engine";
 export type GameKind = "builder" | "incident" | "interview" | "lab" | null;
 
 export interface Track { id: string; name: string; blurb: string }
@@ -27,6 +28,7 @@ export interface LessonDetail {
   levels: LevelInfo[];
   id: string; t: string; title: string; sum: string; sec: Section[]; breaks: string[]; quiz: Quiz;
   projects: boolean; game: GameKind; project_list?: Project[];
+  scene?: SceneData | null;
   stages?: Stage[]; tutor_prompts?: string[];
   outcomes?: { outcomes: string[]; variations: string[]; prereqs: { id: string; title: string }[] };
 }
