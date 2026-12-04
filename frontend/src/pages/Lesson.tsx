@@ -8,21 +8,22 @@ import { GuidedPath } from "../components/GuidedPath";
 import { Html } from "../components/Html";
 import { StudyTimer } from "../components/StudyTimer";
 import { Tutor } from "../components/Tutor";
+import { Scene3D } from "../scene/Scene3D";
 import { Builder } from "../games/Builder";
 import { Lab } from "../games/Lab";
 import { Incident } from "../games/Incident";
 import { Interview } from "../games/Interview";
 import type { LessonDetail } from "../types";
 
-type Mode = "play" | "read" | "guided";
-const getMode = (): Mode | null => { try { const m = localStorage.getItem("bp-mode"); return m === "read" || m === "play" || m === "guided" ? m : null; } catch { return null; } };
+type Mode = "3d" | "play" | "read" | "guided";
+const getMode = (): Mode | null => { try { const m = localStorage.getItem("bp-mode"); return m === "3d" || m === "read" || m === "play" || m === "guided" ? m : null; } catch { return null; } };
 const saveMode = (m: Mode) => { try { localStorage.setItem("bp-mode", m); } catch { /* ignore */ } };
 
 export function Lesson() {
   const { id = "" } = useParams();
   const { catalog, progress, refresh, loggedIn } = useAuth();
   const [lesson, setLesson] = useState<LessonDetail | null>(null);
-  const [mode, setMode] = useState<Mode>(getMode() ?? "play");
+  const [mode, setMode] = useState<Mode>(getMode() ?? "3d");
   const [pick, setPick] = useState<number | null>(null);
   const [level, setLevel] = useState(0);
   const [toast, setToast] = useState("");
@@ -34,7 +35,8 @@ export function Lesson() {
   const list = catalog?.lessons ?? [];
   const i = list.findIndex(l => l.id === lesson.id);
   const prev = list[i - 1], next = list[i + 1];
-  const effective: Mode = mode === "guided" && lesson.stages ? "guided" : mode === "guided" ? (lesson.game ? "play" : "read") : lesson.game ? mode : "read";
+  const available: Record<Mode, boolean> = { "3d": !!lesson.scene, guided: !!lesson.stages, play: !!lesson.game, read: true };
+  const effective: Mode = available[mode] ? mode : lesson.game ? "play" : "read";
   const read = progress?.lessons[lesson.id]?.read ?? false;
 
   const choose = (m: Mode) => { setMode(m); saveMode(m); };
@@ -68,11 +70,13 @@ export function Lesson() {
       )}
       <StudyTimer lessonId={lesson.id} />
       <div className="tabs" role="tablist" aria-label="How to learn this lesson">
+        {lesson.scene && <button role="tab" aria-selected={effective === "3d"} onClick={() => choose("3d")}>3D view</button>}
         {lesson.stages && <button role="tab" aria-selected={effective === "guided"} onClick={() => choose("guided")}>Guided path</button>}
         {lesson.game && <button role="tab" aria-selected={effective === "play"} onClick={() => choose("play")}>Play</button>}
         <button role="tab" aria-selected={effective === "read"} onClick={() => choose("read")}>Read theory</button>
       </div>
 
+      {effective === "3d" && lesson.scene && <Scene3D key={lesson.id} data={lesson.scene} title={lesson.title} onPlay={lesson.game ? () => choose("play") : undefined} />}
       {effective === "guided" && lesson.stages && <GuidedPath stages={lesson.stages} tutorPrompts={lesson.tutor_prompts ?? []} onOpenLab={() => choose("play")} />}
       {effective === "play" && lesson.levels.length > 1 && (
         <div className="levels" role="tablist" aria-label="Levels">

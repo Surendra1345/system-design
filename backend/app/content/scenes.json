@@ -1,0 +1,5301 @@
+{
+ "journey": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "You",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "n",
+    "kind": "cloud",
+    "label": "DNS",
+    "x": 1.0,
+    "z": 0.0
+   },
+   {
+    "id": "l",
+    "kind": "lb",
+    "label": "Load balancer",
+    "x": 2.0,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "server",
+    "label": "App server",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Database",
+    "x": 4.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "n",
+      "u"
+     ]
+    ],
+    "text": "The browser asks DNS for the address behind the name.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "l",
+      "s"
+     ]
+    ],
+    "text": "It opens a secure connection and sends the request, which the load balancer passes to a server.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "s",
+      "d",
+      "s"
+     ]
+    ],
+    "text": "The server reads what it needs from the database.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "s",
+      "l",
+      "u"
+     ]
+    ],
+    "text": "The response travels back and the browser draws the page.",
+    "down": []
+   }
+  ]
+ },
+ "net": {
+  "nodes": [
+   {
+    "id": "c",
+    "kind": "phone",
+    "label": "Client",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "r",
+    "kind": "box",
+    "label": "Router",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "server",
+    "label": "Server",
+    "x": 3.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "c",
+      "r",
+      "s",
+      "r",
+      "c"
+     ]
+    ],
+    "text": "TCP handshake: SYN, SYN-ACK, ACK. One round trip before any data.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "r",
+      "s",
+      "r",
+      "c"
+     ]
+    ],
+    "text": "TLS then agrees encryption keys, adding about one more round trip.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "s",
+      "r",
+      "c"
+     ]
+    ],
+    "text": "Data flows. TCP starts slowly and speeds up as packets are acknowledged.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "r",
+      "s"
+     ]
+    ],
+    "text": "UDP skips the handshake and does not resend. Good for live voice and video.",
+    "down": []
+   }
+  ]
+ },
+ "os": {
+  "nodes": [
+   {
+    "id": "p",
+    "kind": "server",
+    "label": "Process",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "t1",
+    "kind": "worker",
+    "label": "Thread 1",
+    "x": 1.5,
+    "z": 0.0
+   },
+   {
+    "id": "t2",
+    "kind": "worker",
+    "label": "Thread 2",
+    "x": 1.5,
+    "z": 2.0
+   },
+   {
+    "id": "m",
+    "kind": "cache",
+    "label": "Memory",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "k",
+    "kind": "db",
+    "label": "Disk",
+    "x": 4.5,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "p",
+      "t1"
+     ],
+     [
+      "p",
+      "t2"
+     ]
+    ],
+    "text": "One process runs several threads that share the same memory.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "t1",
+      "m"
+     ],
+     [
+      "t2",
+      "m"
+     ]
+    ],
+    "text": "Threads read and write memory, which is very fast. Shared writes need locks.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "m",
+      "k"
+     ]
+    ],
+    "text": "Data in memory vanishes on a crash. A write is safe only once flushed to disk.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "k",
+      "m",
+      "t1"
+     ]
+    ],
+    "text": "Reading from disk is far slower, so the system keeps hot data in memory.",
+    "down": []
+   }
+  ]
+ },
+ "numbers": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "User",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "m",
+    "kind": "cache",
+    "label": "Memory 100 ns",
+    "x": 1.5,
+    "z": 0.0
+   },
+   {
+    "id": "k",
+    "kind": "db",
+    "label": "SSD about 0.1 ms",
+    "x": 1.5,
+    "z": 2.0
+   },
+   {
+    "id": "f",
+    "kind": "cloud",
+    "label": "Far region 150 ms",
+    "x": 3.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "m",
+      "u"
+     ]
+    ],
+    "text": "Reading memory takes around a hundred nanoseconds.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "k",
+      "u"
+     ]
+    ],
+    "text": "A random SSD read is roughly a thousand times slower.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "f",
+      "u"
+     ]
+    ],
+    "text": "A round trip across the world costs over a hundred milliseconds, and code cannot remove it.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "m",
+      "u"
+     ],
+     [
+      "u",
+      "f",
+      "u"
+     ]
+    ],
+    "text": "Averages hide slow cases. Watch the 95th and 99th percentile, where unhappy users are.",
+    "down": []
+   }
+  ]
+ },
+ "estimate": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "10M daily users",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "r",
+    "kind": "gate",
+    "label": "Requests per second",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "server",
+    "label": "Servers",
+    "x": 3.0,
+    "z": 0.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Storage",
+    "x": 3.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "r"
+     ]
+    ],
+    "text": "10 million users x 10 actions = 100 million requests a day.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "r",
+      "s"
+     ]
+    ],
+    "text": "Divide by about 100,000 seconds: roughly 1,000 per second, and plan 3 times that for peaks.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "r",
+      "d"
+     ]
+    ],
+    "text": "If each write stores 1 KB, 10 million writes a day is about 10 GB a day.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "s",
+      "d"
+     ]
+    ],
+    "text": "Multiply by years and copies to get total storage. Round numbers are enough.",
+    "down": []
+   }
+  ]
+ },
+ "req": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "Customer",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "q",
+    "kind": "doc",
+    "label": "Questions",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "f",
+    "kind": "box",
+    "label": "Features",
+    "x": 3.0,
+    "z": 0.0
+   },
+   {
+    "id": "n",
+    "kind": "gate",
+    "label": "Limits and targets",
+    "x": 3.0,
+    "z": 2.0
+   },
+   {
+    "id": "d",
+    "kind": "screen",
+    "label": "Design",
+    "x": 4.5,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "q"
+     ]
+    ],
+    "text": "Ask before drawing: who uses it, how many, and what matters most?",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "q",
+      "f"
+     ]
+    ],
+    "text": "Functional needs: what the system must do.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "q",
+      "n"
+     ]
+    ],
+    "text": "Non-functional needs: speed, availability, consistency and cost.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "f",
+      "d"
+     ],
+     [
+      "n",
+      "d"
+     ]
+    ],
+    "text": "The design is the trade-off between them. Say what you are giving up.",
+    "down": []
+   }
+  ]
+ },
+ "lb": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "Users",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "l",
+    "kind": "lb",
+    "label": "Load balancer",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "Server A",
+    "x": 3.0,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "server",
+    "label": "Server B",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "c",
+    "kind": "server",
+    "label": "Server C",
+    "x": 3.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "l",
+      "a"
+     ],
+     [
+      "u",
+      "l",
+      "b"
+     ],
+     [
+      "u",
+      "l",
+      "c"
+     ]
+    ],
+    "text": "Requests arrive at one address and are shared among identical servers.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "l",
+      "a"
+     ],
+     [
+      "u",
+      "l",
+      "c"
+     ]
+    ],
+    "text": "Server B fails its health check, so traffic skips it.",
+    "down": [
+     "b"
+    ]
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "l",
+      "a"
+     ],
+     [
+      "u",
+      "l",
+      "c"
+     ]
+    ],
+    "text": "The two left carry more each. Plan spare capacity so they do not overload.",
+    "down": [
+     "b"
+    ]
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "l",
+      "b"
+     ],
+     [
+      "u",
+      "l",
+      "a"
+     ]
+    ],
+    "text": "B recovers and rejoins. For deploys, drain one server at a time.",
+    "down": []
+   }
+  ]
+ },
+ "cache": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "User",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "App",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "c",
+    "kind": "cache",
+    "label": "Cache",
+    "x": 3.0,
+    "z": 0.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Database",
+    "x": 3.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "a",
+      "c"
+     ]
+    ],
+    "text": "The app asks the cache first.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "a",
+      "u"
+     ]
+    ],
+    "text": "Hit: the answer comes from fast memory.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "d",
+      "a",
+      "c"
+     ]
+    ],
+    "text": "Miss: read the database, then store the answer in the cache.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "d"
+     ],
+     [
+      "a",
+      "c"
+     ]
+    ],
+    "text": "On a write, update the database and delete the cached copy so it is not stale.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "a",
+      "d"
+     ]
+    ],
+    "text": "If the cache dies, everything hits the database. Plan for it.",
+    "down": [
+     "c"
+    ]
+   }
+  ]
+ },
+ "cdn": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "User in India",
+    "x": 0.0,
+    "z": 0.0
+   },
+   {
+    "id": "v",
+    "kind": "user",
+    "label": "User in Europe",
+    "x": 0.0,
+    "z": 2.0
+   },
+   {
+    "id": "e",
+    "kind": "cdn",
+    "label": "Edge India",
+    "x": 1.5,
+    "z": 0.0
+   },
+   {
+    "id": "f",
+    "kind": "cdn",
+    "label": "Edge Europe",
+    "x": 1.5,
+    "z": 2.0
+   },
+   {
+    "id": "o",
+    "kind": "store",
+    "label": "Origin storage",
+    "x": 4.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "e"
+     ]
+    ],
+    "text": "A user asks the nearest edge for a file.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "e",
+      "o",
+      "e",
+      "u"
+     ]
+    ],
+    "text": "First time: the edge fetches it from the origin and keeps a copy.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "e",
+      "u"
+     ],
+     [
+      "v",
+      "f",
+      "v"
+     ]
+    ],
+    "text": "Later users are served from nearby edges. The origin stays quiet.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "o",
+      "e"
+     ],
+     [
+      "o",
+      "f"
+     ]
+    ],
+    "text": "After a change, purge the edges or use a new file name.",
+    "down": []
+   }
+  ]
+ },
+ "queue": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "User",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "App",
+    "x": 1.2,
+    "z": 1.0
+   },
+   {
+    "id": "q",
+    "kind": "queue",
+    "label": "Queue",
+    "x": 2.6,
+    "z": 1.0
+   },
+   {
+    "id": "w",
+    "kind": "worker",
+    "label": "Worker 1",
+    "x": 4.0,
+    "z": 0.0
+   },
+   {
+    "id": "x",
+    "kind": "worker",
+    "label": "Worker 2",
+    "x": 4.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "a",
+      "q"
+     ]
+    ],
+    "text": "The app drops a job in the queue and answers the user at once.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "q",
+      "w"
+     ],
+     [
+      "q",
+      "x"
+     ]
+    ],
+    "text": "Workers take jobs when they are free.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "q",
+      "x"
+     ]
+    ],
+    "text": "Worker 1 crashes. Its unacknowledged job returns and Worker 2 does it.",
+    "down": [
+     "w"
+    ]
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "a",
+      "q",
+      "w"
+     ]
+    ],
+    "text": "A spike makes the line longer instead of breaking the app. Add workers to drain it.",
+    "down": []
+   }
+  ]
+ },
+ "db": {
+  "nodes": [
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "App",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "db",
+    "label": "SQL database",
+    "x": 2.0,
+    "z": 0.0
+   },
+   {
+    "id": "k",
+    "kind": "cache",
+    "label": "Key-value store",
+    "x": 2.0,
+    "z": 1.0
+   },
+   {
+    "id": "o",
+    "kind": "doc",
+    "label": "Document store",
+    "x": 2.0,
+    "z": 2.0
+   },
+   {
+    "id": "q",
+    "kind": "gate",
+    "label": "Access pattern",
+    "x": 3.5,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "a",
+      "s"
+     ]
+    ],
+    "text": "SQL fits related data, transactions and flexible queries.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "k"
+     ]
+    ],
+    "text": "A key-value store fits simple lookups at huge scale.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "o"
+     ]
+    ],
+    "text": "A document store fits data read together as one object.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "q",
+      "s"
+     ],
+     [
+      "q",
+      "k"
+     ],
+     [
+      "q",
+      "o"
+     ]
+    ],
+    "text": "Choose from how you read and write, not from fashion.",
+    "down": []
+   }
+  ]
+ },
+ "shard": {
+  "nodes": [
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "App",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "r",
+    "kind": "gate",
+    "label": "Shard router",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "db",
+    "label": "Shard 1",
+    "x": 3.0,
+    "z": 0.0
+   },
+   {
+    "id": "t",
+    "kind": "db",
+    "label": "Shard 2",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "v",
+    "kind": "db",
+    "label": "Shard 3",
+    "x": 3.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "a",
+      "r"
+     ]
+    ],
+    "text": "An index makes one machine fast. When it is no longer enough, split the data.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "r",
+      "s"
+     ],
+     [
+      "r",
+      "t"
+     ],
+     [
+      "r",
+      "v"
+     ]
+    ],
+    "text": "A shard key decides which machine holds each row.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "r",
+      "t"
+     ]
+    ],
+    "text": "A bad key sends most traffic to one hot shard.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "r",
+      "s",
+      "r",
+      "v"
+     ]
+    ],
+    "text": "A query without the key must ask every shard, which is slow.",
+    "down": []
+   }
+  ]
+ },
+ "search": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "User",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "server",
+    "label": "Search API",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "i",
+    "kind": "doc",
+    "label": "Inverted index",
+    "x": 3.0,
+    "z": 0.0
+   },
+   {
+    "id": "p",
+    "kind": "cache",
+    "label": "Prefix suggestions",
+    "x": 3.0,
+    "z": 2.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Documents",
+    "x": 4.5,
+    "z": 0.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "s",
+      "p",
+      "s",
+      "u"
+     ]
+    ],
+    "text": "While typing, suggestions come from a prefix structure held in memory.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "s",
+      "i"
+     ]
+    ],
+    "text": "The query words are looked up in an inverted index: word to list of documents.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "i",
+      "s"
+     ]
+    ],
+    "text": "Matches are scored and ranked, best first.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "s",
+      "d",
+      "s",
+      "u"
+     ]
+    ],
+    "text": "The top documents are fetched and returned.",
+    "down": []
+   }
+  ]
+ },
+ "repl": {
+  "nodes": [
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "App",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "p",
+    "kind": "db",
+    "label": "Primary",
+    "x": 2.0,
+    "z": 1.0
+   },
+   {
+    "id": "r",
+    "kind": "db",
+    "label": "Replica 1",
+    "x": 4.0,
+    "z": 0.0
+   },
+   {
+    "id": "s",
+    "kind": "db",
+    "label": "Replica 2",
+    "x": 4.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "a",
+      "p"
+     ]
+    ],
+    "text": "All writes go to the primary.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "p",
+      "r"
+     ],
+     [
+      "p",
+      "s"
+     ]
+    ],
+    "text": "Changes are copied to the replicas, usually a moment later.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "r",
+      "a"
+     ]
+    ],
+    "text": "Reads from a replica may be slightly old. This is replication lag.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "r"
+     ]
+    ],
+    "text": "The primary fails and a replica is promoted. Unsent writes can be lost.",
+    "down": [
+     "p"
+    ]
+   }
+  ]
+ },
+ "engines": {
+  "nodes": [
+   {
+    "id": "w",
+    "kind": "server",
+    "label": "Writes",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "m",
+    "kind": "cache",
+    "label": "Memtable",
+    "x": 1.5,
+    "z": 0.0
+   },
+   {
+    "id": "l",
+    "kind": "doc",
+    "label": "Sorted files",
+    "x": 3.0,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "db",
+    "label": "B-tree pages",
+    "x": 2.0,
+    "z": 2.0
+   },
+   {
+    "id": "r",
+    "kind": "user",
+    "label": "Reads",
+    "x": 4.5,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "w",
+      "b"
+     ]
+    ],
+    "text": "A B-tree updates pages in place. Reads are quick and predictable.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "w",
+      "m"
+     ]
+    ],
+    "text": "An LSM tree first collects writes in memory, with a log for safety.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "m",
+      "l"
+     ]
+    ],
+    "text": "Full memory is written out as sorted files, which is very fast for writing.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "r",
+      "l",
+      "r"
+     ],
+     [
+      "r",
+      "b",
+      "r"
+     ]
+    ],
+    "text": "LSM reads may check several files; compaction merges them in the background.",
+    "down": []
+   }
+  ]
+ },
+ "tx": {
+  "nodes": [
+   {
+    "id": "a",
+    "kind": "user",
+    "label": "Transaction A",
+    "x": 0.0,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "user",
+    "label": "Transaction B",
+    "x": 0.0,
+    "z": 2.0
+   },
+   {
+    "id": "l",
+    "kind": "lock",
+    "label": "Lock or snapshot",
+    "x": 2.0,
+    "z": 1.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Accounts",
+    "x": 4.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "a",
+      "l",
+      "d"
+     ]
+    ],
+    "text": "A transaction is all or nothing: debit and credit happen together or not at all.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "d"
+     ],
+     [
+      "b",
+      "d"
+     ]
+    ],
+    "text": "Two transactions read the same balance at the same moment.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "b",
+      "l"
+     ]
+    ],
+    "text": "With locks, B waits. With snapshots, each reads a consistent version.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "d"
+     ]
+    ],
+    "text": "Weak isolation allows lost updates or write skew. Pick the level the data needs.",
+    "down": []
+   }
+  ]
+ },
+ "model": {
+  "nodes": [
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "App",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "u",
+    "kind": "db",
+    "label": "Users table",
+    "x": 2.0,
+    "z": 0.0
+   },
+   {
+    "id": "o",
+    "kind": "db",
+    "label": "Orders table",
+    "x": 2.0,
+    "z": 2.0
+   },
+   {
+    "id": "v",
+    "kind": "doc",
+    "label": "Combined view",
+    "x": 4.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "a",
+      "u",
+      "a",
+      "o"
+     ]
+    ],
+    "text": "Normalised: each fact is stored once, and reads join tables.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "v"
+     ],
+     [
+      "o",
+      "v"
+     ]
+    ],
+    "text": "Denormalised: copy data into the shape the screen needs.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "v",
+      "a"
+     ]
+    ],
+    "text": "Reading becomes one fast lookup.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "u",
+      "v"
+     ]
+    ],
+    "text": "The price: every copy must be updated when the fact changes.",
+    "down": []
+   }
+  ]
+ },
+ "serial": {
+  "nodes": [
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "New service",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "e",
+    "kind": "box",
+    "label": "Encoder",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "n",
+    "kind": "cloud",
+    "label": "Network",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "b",
+    "kind": "server",
+    "label": "Old service",
+    "x": 4.5,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "a",
+      "e"
+     ]
+    ],
+    "text": "Objects are turned into bytes: readable JSON, or compact Protobuf and Avro.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "e",
+      "n",
+      "b"
+     ]
+    ],
+    "text": "Smaller messages cost less bandwidth and parse faster.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "e",
+      "n",
+      "b"
+     ]
+    ],
+    "text": "The new service adds a field. The old one ignores it, so both keep working.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "b",
+      "n",
+      "a"
+     ]
+    ],
+    "text": "Never reuse or change the meaning of an old field number.",
+    "down": []
+   }
+  ]
+ },
+ "datatypes": {
+  "nodes": [
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "App",
+    "x": 0.0,
+    "z": 2.0
+   },
+   {
+    "id": "t",
+    "kind": "db",
+    "label": "Time-series",
+    "x": 2.0,
+    "z": 0.0
+   },
+   {
+    "id": "w",
+    "kind": "db",
+    "label": "Wide-column",
+    "x": 2.0,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "doc",
+    "label": "Search index",
+    "x": 2.0,
+    "z": 2.0
+   },
+   {
+    "id": "g",
+    "kind": "cloud",
+    "label": "Graph",
+    "x": 2.0,
+    "z": 3.0
+   },
+   {
+    "id": "v",
+    "kind": "box",
+    "label": "Vector store",
+    "x": 2.0,
+    "z": 4.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "a",
+      "t"
+     ]
+    ],
+    "text": "Metrics over time go to a time-series store.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "w"
+     ]
+    ],
+    "text": "Huge write volumes by key suit a wide-column store.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "s"
+     ],
+     [
+      "a",
+      "g"
+     ]
+    ],
+    "text": "Text search and relationship questions have their own stores.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "v"
+     ]
+    ],
+    "text": "Similarity search over embeddings uses a vector index.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "w",
+      "s"
+     ]
+    ],
+    "text": "Keep copies in sync from one source of truth, usually by a change stream.",
+    "down": []
+   }
+  ]
+ },
+ "cap": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "Client A",
+    "x": 0.0,
+    "z": 0.0
+   },
+   {
+    "id": "v",
+    "kind": "user",
+    "label": "Client B",
+    "x": 0.0,
+    "z": 2.0
+   },
+   {
+    "id": "a",
+    "kind": "db",
+    "label": "Node 1",
+    "x": 2.0,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "db",
+    "label": "Node 2",
+    "x": 2.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "a",
+      "b"
+     ]
+    ],
+    "text": "Normally a write on one node is copied to the other.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "a"
+     ],
+     [
+      "v",
+      "b"
+     ]
+    ],
+    "text": "The network splits. The two nodes cannot talk.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "a"
+     ]
+    ],
+    "text": "Consistency first: refuse requests that cannot be kept correct.",
+    "down": [
+     "b"
+    ]
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "a"
+     ],
+     [
+      "v",
+      "b"
+     ]
+    ],
+    "text": "Availability first: both answer, and the copies differ until repaired.",
+    "down": []
+   }
+  ]
+ },
+ "consensus": {
+  "nodes": [
+   {
+    "id": "c",
+    "kind": "user",
+    "label": "Client",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "l",
+    "kind": "server",
+    "label": "Leader",
+    "x": 1.8,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "Follower 1",
+    "x": 3.6,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "server",
+    "label": "Follower 2",
+    "x": 3.6,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "c",
+      "l"
+     ]
+    ],
+    "text": "The client sends a command to the leader.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "l",
+      "a",
+      "l"
+     ],
+     [
+      "l",
+      "b",
+      "l"
+     ]
+    ],
+    "text": "The leader copies it to followers and waits for a majority.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "l",
+      "a",
+      "l"
+     ]
+    ],
+    "text": "One follower is down. Two of three is still a majority, so it commits.",
+    "down": [
+     "b"
+    ]
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "b",
+      "a"
+     ]
+    ],
+    "text": "The leader dies. The others elect a new one with a higher term.",
+    "down": [
+     "l"
+    ]
+   }
+  ]
+ },
+ "clocks": {
+  "nodes": [
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "Machine A",
+    "x": 0.0,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "server",
+    "label": "Machine B",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "c",
+    "kind": "server",
+    "label": "Machine C",
+    "x": 0.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "text": "Each machine's clock drifts, so timestamps can disagree about order.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "b"
+     ]
+    ],
+    "text": "A later event may carry an earlier time.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "b",
+      "c"
+     ]
+    ],
+    "text": "A logical clock adds a counter to messages, so cause always comes before effect.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "c",
+      "b"
+     ]
+    ],
+    "text": "Vector clocks can also tell when two events happened independently.",
+    "down": []
+   }
+  ]
+ },
+ "api": {
+  "nodes": [
+   {
+    "id": "c",
+    "kind": "phone",
+    "label": "Client",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "g",
+    "kind": "gate",
+    "label": "Rate limit",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "API",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "k",
+    "kind": "cache",
+    "label": "Idempotency keys",
+    "x": 4.5,
+    "z": 0.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Database",
+    "x": 4.5,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "c",
+      "g",
+      "a"
+     ]
+    ],
+    "text": "Requests pass a limit before reaching the API.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "d"
+     ]
+    ],
+    "text": "The API validates input and does the work.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "g",
+      "a",
+      "k"
+     ]
+    ],
+    "text": "A retry carries the same idempotency key, so the payment is not made twice.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "d",
+      "a",
+      "g",
+      "c"
+     ]
+    ],
+    "text": "Large lists are returned in pages with a cursor.",
+    "down": []
+   }
+  ]
+ },
+ "apistyles": {
+  "nodes": [
+   {
+    "id": "c",
+    "kind": "phone",
+    "label": "Client",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "r",
+    "kind": "server",
+    "label": "REST",
+    "x": 2.0,
+    "z": 0.0
+   },
+   {
+    "id": "g",
+    "kind": "server",
+    "label": "GraphQL",
+    "x": 2.0,
+    "z": 1.0
+   },
+   {
+    "id": "p",
+    "kind": "server",
+    "label": "gRPC",
+    "x": 2.0,
+    "z": 2.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Data",
+    "x": 4.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "c",
+      "r",
+      "d"
+     ]
+    ],
+    "text": "REST: resources and standard verbs. Simple and cacheable.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "g",
+      "d",
+      "g",
+      "c"
+     ]
+    ],
+    "text": "GraphQL: the client asks for exactly the fields it needs.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "p",
+      "d"
+     ]
+    ],
+    "text": "gRPC: compact binary calls, ideal between services.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "r",
+      "d"
+     ],
+     [
+      "g",
+      "d"
+     ],
+     [
+      "p",
+      "d"
+     ]
+    ],
+    "text": "Pick by who calls you and what they need.",
+    "down": []
+   }
+  ]
+ },
+ "gateway": {
+  "nodes": [
+   {
+    "id": "c",
+    "kind": "phone",
+    "label": "Client",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "g",
+    "kind": "gate",
+    "label": "API gateway",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "r",
+    "kind": "doc",
+    "label": "Service registry",
+    "x": 2.5,
+    "z": 3.0
+   },
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "New service",
+    "x": 3.5,
+    "z": 0.0
+   },
+   {
+    "id": "m",
+    "kind": "server",
+    "label": "Old monolith",
+    "x": 3.5,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "c",
+      "g"
+     ]
+    ],
+    "text": "One front door handles login checks, limits and routing.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "r"
+     ],
+     [
+      "g",
+      "r"
+     ]
+    ],
+    "text": "Services register themselves, so the gateway can find them.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "g",
+      "m"
+     ]
+    ],
+    "text": "At first most routes still go to the monolith.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "g",
+      "a"
+     ]
+    ],
+    "text": "Move one route at a time to new services until the monolith can be retired.",
+    "down": []
+   }
+  ]
+ },
+ "micro": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "User",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "m",
+    "kind": "box",
+    "label": "Monolith",
+    "x": 1.5,
+    "z": 3.0
+   },
+   {
+    "id": "g",
+    "kind": "gate",
+    "label": "Gateway",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "o",
+    "kind": "server",
+    "label": "Orders",
+    "x": 3.0,
+    "z": 0.0
+   },
+   {
+    "id": "p",
+    "kind": "server",
+    "label": "Payments",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "server",
+    "label": "Stock",
+    "x": 3.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "m"
+     ]
+    ],
+    "text": "A monolith is one program: simple to build, test and deploy.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "g",
+      "o"
+     ],
+     [
+      "u",
+      "g",
+      "s"
+     ]
+    ],
+    "text": "Microservices split it so teams can release and scale separately.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "g",
+      "o",
+      "p"
+     ]
+    ],
+    "text": "Calls now cross the network and can fail or be slow.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "g",
+      "o"
+     ]
+    ],
+    "text": "Payments is down. Timeouts and fallbacks stop the failure from spreading.",
+    "down": [
+     "p"
+    ]
+   }
+  ]
+ },
+ "eventdriven": {
+  "nodes": [
+   {
+    "id": "o",
+    "kind": "server",
+    "label": "Order service",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "b",
+    "kind": "queue",
+    "label": "Event bus",
+    "x": 1.8,
+    "z": 1.0
+   },
+   {
+    "id": "e",
+    "kind": "worker",
+    "label": "Email",
+    "x": 3.8,
+    "z": 0.0
+   },
+   {
+    "id": "s",
+    "kind": "worker",
+    "label": "Stock",
+    "x": 3.8,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "db",
+    "label": "Read model",
+    "x": 3.8,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "o",
+      "b"
+     ]
+    ],
+    "text": "The order service publishes 'order placed' and moves on.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "b",
+      "e"
+     ],
+     [
+      "b",
+      "s"
+     ]
+    ],
+    "text": "Each interested service reacts on its own.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "b",
+      "a"
+     ]
+    ],
+    "text": "A read model is built from events for fast queries (CQRS).",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "b",
+      "a"
+     ]
+    ],
+    "text": "With event sourcing, replaying the events rebuilds the state.",
+    "down": []
+   }
+  ]
+ },
+ "resil": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "User",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "App",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "b",
+    "kind": "gate",
+    "label": "Circuit breaker",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "d",
+    "kind": "server",
+    "label": "Dependency",
+    "x": 4.5,
+    "z": 1.0
+   },
+   {
+    "id": "f",
+    "kind": "cache",
+    "label": "Fallback",
+    "x": 3.0,
+    "z": 3.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "a",
+      "b",
+      "d"
+     ]
+    ],
+    "text": "Every call has a timeout, and retries wait longer each time.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "b",
+      "d"
+     ]
+    ],
+    "text": "The dependency fails again and again.",
+    "down": [
+     "d"
+    ]
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "b",
+      "f",
+      "a",
+      "u"
+     ]
+    ],
+    "text": "The breaker opens: calls stop at once and a fallback answers.",
+    "down": [
+     "d"
+    ]
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "b",
+      "d",
+      "b",
+      "a"
+     ]
+    ],
+    "text": "Later a test call succeeds and the breaker closes.",
+    "down": []
+   }
+  ]
+ },
+ "ratelimiter": {
+  "nodes": [
+   {
+    "id": "c",
+    "kind": "user",
+    "label": "Client",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "l",
+    "kind": "gate",
+    "label": "Limiter",
+    "x": 2.0,
+    "z": 1.0
+   },
+   {
+    "id": "t",
+    "kind": "queue",
+    "label": "Token bucket",
+    "x": 2.0,
+    "z": 3.0
+   },
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "API",
+    "x": 4.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "t",
+      "l"
+     ]
+    ],
+    "text": "Tokens drip into the bucket at a steady rate, up to a maximum.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "l",
+      "a"
+     ]
+    ],
+    "text": "Each request takes one token and passes.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "l",
+      "a"
+     ],
+     [
+      "c",
+      "l",
+      "a"
+     ]
+    ],
+    "text": "A short burst is allowed while saved tokens remain.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "l",
+      "c"
+     ]
+    ],
+    "text": "Bucket empty: reject with 429 and say when to retry.",
+    "down": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "observe": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "User",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "server",
+    "label": "Service",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "m",
+    "kind": "screen",
+    "label": "Metrics",
+    "x": 3.5,
+    "z": 0.0
+   },
+   {
+    "id": "l",
+    "kind": "doc",
+    "label": "Logs",
+    "x": 3.5,
+    "z": 1.0
+   },
+   {
+    "id": "t",
+    "kind": "box",
+    "label": "Traces",
+    "x": 3.5,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "s"
+     ]
+    ],
+    "text": "Requests hit the service.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "s",
+      "m"
+     ]
+    ],
+    "text": "Metrics show that something is wrong: errors, latency, traffic.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "s",
+      "t"
+     ]
+    ],
+    "text": "A trace shows where the time went across services.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "s",
+      "l"
+     ]
+    ],
+    "text": "Logs explain why. Alert on what users feel.",
+    "down": []
+   }
+  ]
+ },
+ "slo": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "Users",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "server",
+    "label": "Service",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "i",
+    "kind": "screen",
+    "label": "SLI measured",
+    "x": 3.0,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "queue",
+    "label": "Error budget",
+    "x": 3.0,
+    "z": 2.0
+   },
+   {
+    "id": "t",
+    "kind": "worker",
+    "label": "Team",
+    "x": 4.5,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "s",
+      "i"
+     ]
+    ],
+    "text": "An SLI measures what users experience, such as the share of good requests.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "i",
+      "b"
+     ]
+    ],
+    "text": "A 99.9% target leaves a 0.1% budget: about 43 minutes a month.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "b",
+      "t"
+     ]
+    ],
+    "text": "Budget left: ship features.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "b",
+      "t"
+     ]
+    ],
+    "text": "Budget spent: slow down and fix reliability.",
+    "down": []
+   }
+  ]
+ },
+ "chaos": {
+  "nodes": [
+   {
+    "id": "e",
+    "kind": "worker",
+    "label": "Experiment",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "Server A",
+    "x": 2.0,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "server",
+    "label": "Server B",
+    "x": 2.0,
+    "z": 2.0
+   },
+   {
+    "id": "m",
+    "kind": "screen",
+    "label": "Monitoring",
+    "x": 4.0,
+    "z": 1.0
+   },
+   {
+    "id": "o",
+    "kind": "user",
+    "label": "On call",
+    "x": 5.5,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "e",
+      "a"
+     ]
+    ],
+    "text": "State what you expect, then break one small thing on purpose.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "e",
+      "a"
+     ]
+    ],
+    "text": "Server A is stopped. Does traffic move to B?",
+    "down": [
+     "a"
+    ]
+   },
+   {
+    "paths": [
+     [
+      "b",
+      "m",
+      "o"
+     ]
+    ],
+    "text": "Watch the dashboards. Stop the test if users are hurt.",
+    "down": [
+     "a"
+    ]
+   },
+   {
+    "paths": [
+     [
+      "o",
+      "a"
+     ]
+    ],
+    "text": "In a real incident: assign a leader, restore service first, learn afterwards.",
+    "down": []
+   }
+  ]
+ },
+ "dr": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "Users",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "g",
+    "kind": "cdn",
+    "label": "Global routing",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "db",
+    "label": "Region 1",
+    "x": 3.5,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "db",
+    "label": "Region 2",
+    "x": 3.5,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "g",
+      "a"
+     ]
+    ],
+    "text": "Users are served by the main region.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "text": "Data is copied to a second region.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "g",
+      "b"
+     ]
+    ],
+    "text": "The main region is lost and traffic fails over.",
+    "down": [
+     "a"
+    ]
+   },
+   {
+    "paths": [
+     [
+      "g",
+      "b"
+     ]
+    ],
+    "text": "RPO is how much data you lost. RTO is how long recovery took. Test both.",
+    "down": [
+     "a"
+    ]
+   }
+  ]
+ },
+ "auth": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "User",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "Auth service",
+    "x": 1.8,
+    "z": 0.0
+   },
+   {
+    "id": "k",
+    "kind": "lock",
+    "label": "Password hashes",
+    "x": 3.5,
+    "z": 0.0
+   },
+   {
+    "id": "s",
+    "kind": "server",
+    "label": "API",
+    "x": 1.8,
+    "z": 2.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Data",
+    "x": 3.5,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "a",
+      "k"
+     ]
+    ],
+    "text": "Passwords are stored only as slow, salted hashes.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "u"
+     ]
+    ],
+    "text": "After login the user receives a short-lived token or session.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "s"
+     ]
+    ],
+    "text": "Each request carries it. Authentication: who are you?",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "s",
+      "d"
+     ]
+    ],
+    "text": "Authorisation: are you allowed to touch this record? Check every time.",
+    "down": []
+   }
+  ]
+ },
+ "netsec": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "Internet",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "f",
+    "kind": "gate",
+    "label": "Firewall and TLS",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "w",
+    "kind": "server",
+    "label": "Public subnet",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "Private app",
+    "x": 4.5,
+    "z": 1.0
+   },
+   {
+    "id": "d",
+    "kind": "lock",
+    "label": "Private database",
+    "x": 6.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "f",
+      "w"
+     ]
+    ],
+    "text": "Traffic is encrypted and filtered at the edge.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "w",
+      "a"
+     ]
+    ],
+    "text": "Application servers have no public address.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "d"
+     ]
+    ],
+    "text": "The database accepts connections only from the application.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "w",
+      "a",
+      "d"
+     ]
+    ],
+    "text": "Zero trust: every service proves who it is, even inside the network.",
+    "down": []
+   }
+  ]
+ },
+ "containers": {
+  "nodes": [
+   {
+    "id": "i",
+    "kind": "doc",
+    "label": "Image",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "o",
+    "kind": "gate",
+    "label": "Kubernetes",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "box",
+    "label": "Pod A",
+    "x": 3.0,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "box",
+    "label": "Pod B",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "c",
+    "kind": "box",
+    "label": "Pod C",
+    "x": 3.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "i",
+      "o"
+     ]
+    ],
+    "text": "Code and its dependencies are packaged into one image.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "o",
+      "a"
+     ],
+     [
+      "o",
+      "b"
+     ],
+     [
+      "o",
+      "c"
+     ]
+    ],
+    "text": "You ask for three copies and Kubernetes places them.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "o",
+      "a"
+     ],
+     [
+      "o",
+      "c"
+     ]
+    ],
+    "text": "A pod dies.",
+    "down": [
+     "b"
+    ]
+   },
+   {
+    "paths": [
+     [
+      "o",
+      "b"
+     ]
+    ],
+    "text": "Kubernetes notices the count is wrong and starts a replacement.",
+    "down": []
+   }
+  ]
+ },
+ "iac": {
+  "nodes": [
+   {
+    "id": "d",
+    "kind": "user",
+    "label": "Developer",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "g",
+    "kind": "doc",
+    "label": "Code in git",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "p",
+    "kind": "screen",
+    "label": "Plan",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "c",
+    "kind": "cloud",
+    "label": "Cloud resources",
+    "x": 4.5,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "db",
+    "label": "State file",
+    "x": 3.0,
+    "z": 3.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "d",
+      "g"
+     ]
+    ],
+    "text": "Infrastructure is described in files and reviewed like code.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "g",
+      "p"
+     ]
+    ],
+    "text": "A plan shows exactly what will change before anything happens.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "p",
+      "c"
+     ]
+    ],
+    "text": "Apply makes the cloud match the files.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "s",
+      "p"
+     ]
+    ],
+    "text": "State remembers what exists, so manual changes show up as drift.",
+    "down": []
+   }
+  ]
+ },
+ "serverless": {
+  "nodes": [
+   {
+    "id": "e",
+    "kind": "user",
+    "label": "Events",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "p",
+    "kind": "gate",
+    "label": "Platform",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "worker",
+    "label": "Function 1",
+    "x": 3.0,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "worker",
+    "label": "Function 2",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "c",
+    "kind": "worker",
+    "label": "Function 3",
+    "x": 3.0,
+    "z": 2.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Database",
+    "x": 4.5,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "e",
+      "p"
+     ]
+    ],
+    "text": "Nothing runs until an event arrives.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "p",
+      "a"
+     ]
+    ],
+    "text": "The first call waits for a cold start.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "p",
+      "a"
+     ],
+     [
+      "p",
+      "b"
+     ],
+     [
+      "p",
+      "c"
+     ]
+    ],
+    "text": "More events create more copies automatically.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "d"
+     ],
+     [
+      "b",
+      "d"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ],
+    "text": "Many copies can exhaust database connections. Use a pooler or a limit.",
+    "down": []
+   }
+  ]
+ },
+ "deploy": {
+  "nodes": [
+   {
+    "id": "p",
+    "kind": "doc",
+    "label": "CI pipeline",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "l",
+    "kind": "lb",
+    "label": "Router",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "Version 1",
+    "x": 3.0,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "server",
+    "label": "Version 2",
+    "x": 3.0,
+    "z": 2.0
+   },
+   {
+    "id": "m",
+    "kind": "screen",
+    "label": "Health checks",
+    "x": 4.5,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "p",
+      "b"
+     ]
+    ],
+    "text": "Tests pass and the new version is started beside the old one.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "l",
+      "a"
+     ],
+     [
+      "l",
+      "b"
+     ]
+    ],
+    "text": "Canary: send a small share of traffic to version 2.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "b",
+      "m"
+     ]
+    ],
+    "text": "Watch errors and latency.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "l",
+      "a"
+     ]
+    ],
+    "text": "Version 2 misbehaves, so send everyone back to version 1.",
+    "down": [
+     "b"
+    ]
+   }
+  ]
+ },
+ "scale": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "Users",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "l",
+    "kind": "lb",
+    "label": "Load balancer",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "App servers",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "c",
+    "kind": "cache",
+    "label": "Cache",
+    "x": 4.5,
+    "z": 0.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Database",
+    "x": 4.5,
+    "z": 2.0
+   },
+   {
+    "id": "r",
+    "kind": "db",
+    "label": "Read replica",
+    "x": 6.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "a",
+      "d"
+     ]
+    ],
+    "text": "Start simple: one app server and one database.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "l",
+      "a"
+     ]
+    ],
+    "text": "Add servers behind a load balancer.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "c"
+     ]
+    ],
+    "text": "Cache the busy reads.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "d",
+      "r"
+     ]
+    ],
+    "text": "Add replicas, then shard only when you must. Fix the real bottleneck first.",
+    "down": []
+   }
+  ]
+ },
+ "streaming": {
+  "nodes": [
+   {
+    "id": "p",
+    "kind": "server",
+    "label": "Producer",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "queue",
+    "label": "Partition 0",
+    "x": 2.0,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "queue",
+    "label": "Partition 1",
+    "x": 2.0,
+    "z": 2.0
+   },
+   {
+    "id": "c",
+    "kind": "worker",
+    "label": "Consumer 1",
+    "x": 4.0,
+    "z": 0.0
+   },
+   {
+    "id": "d",
+    "kind": "worker",
+    "label": "Consumer 2",
+    "x": 4.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "p",
+      "a"
+     ],
+     [
+      "p",
+      "b"
+     ]
+    ],
+    "text": "Events are appended to partitions chosen by key.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "c"
+     ],
+     [
+      "b",
+      "d"
+     ]
+    ],
+    "text": "Each partition is read by one consumer in a group, in order.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "d"
+     ],
+     [
+      "b",
+      "d"
+     ]
+    ],
+    "text": "A consumer fails and its partition moves to another.",
+    "down": [
+     "c"
+    ]
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "d"
+     ]
+    ],
+    "text": "The log keeps events, so a consumer can rewind and replay.",
+    "down": []
+   }
+  ]
+ },
+ "batch": {
+  "nodes": [
+   {
+    "id": "s",
+    "kind": "store",
+    "label": "Raw data",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "m",
+    "kind": "worker",
+    "label": "Map",
+    "x": 1.5,
+    "z": 0.0
+   },
+   {
+    "id": "n",
+    "kind": "worker",
+    "label": "Map",
+    "x": 1.5,
+    "z": 2.0
+   },
+   {
+    "id": "h",
+    "kind": "gate",
+    "label": "Shuffle",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "r",
+    "kind": "worker",
+    "label": "Reduce",
+    "x": 4.5,
+    "z": 1.0
+   },
+   {
+    "id": "w",
+    "kind": "db",
+    "label": "Warehouse",
+    "x": 6.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "s",
+      "m"
+     ],
+     [
+      "s",
+      "n"
+     ]
+    ],
+    "text": "The data is split and many machines process pieces at once.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "m",
+      "h"
+     ],
+     [
+      "n",
+      "h"
+     ]
+    ],
+    "text": "Results are grouped by key and moved across the network.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "h",
+      "r"
+     ]
+    ],
+    "text": "Each group is combined into a result.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "r",
+      "w"
+     ]
+    ],
+    "text": "The warehouse stores it in columns for fast analysis.",
+    "down": []
+   }
+  ]
+ },
+ "solid": {
+  "nodes": [
+   {
+    "id": "o",
+    "kind": "box",
+    "label": "Order",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "i",
+    "kind": "gate",
+    "label": "Interface",
+    "x": 2.0,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "box",
+    "label": "Card payment",
+    "x": 4.0,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "box",
+    "label": "UPI payment",
+    "x": 4.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "o",
+      "i"
+     ]
+    ],
+    "text": "Code depends on an interface, not on one concrete class.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "i",
+      "a"
+     ]
+    ],
+    "text": "Each class has one reason to change.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "i",
+      "b"
+     ]
+    ],
+    "text": "Add a new payment type without editing Order.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "i",
+      "a"
+     ],
+     [
+      "i",
+      "b"
+     ]
+    ],
+    "text": "Any implementation can replace another without surprises.",
+    "down": []
+   }
+  ]
+ },
+ "oop": {
+  "nodes": [
+   {
+    "id": "r",
+    "kind": "doc",
+    "label": "Requirements",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "n",
+    "kind": "box",
+    "label": "Nouns become classes",
+    "x": 1.8,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "box",
+    "label": "Verbs become methods",
+    "x": 3.6,
+    "z": 1.0
+   },
+   {
+    "id": "t",
+    "kind": "screen",
+    "label": "Check scenarios",
+    "x": 5.4,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "r",
+      "n"
+     ]
+    ],
+    "text": "Find the things in the problem.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "n",
+      "a"
+     ]
+    ],
+    "text": "Give each class the actions that use its own data.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "t"
+     ]
+    ],
+    "text": "Walk through real scenarios and edge cases.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "t",
+      "n"
+     ]
+    ],
+    "text": "Adjust the model where a scenario feels awkward.",
+    "down": []
+   }
+  ]
+ },
+ "patterns": {
+  "nodes": [
+   {
+    "id": "c",
+    "kind": "user",
+    "label": "Caller",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "f",
+    "kind": "gate",
+    "label": "Factory",
+    "x": 1.8,
+    "z": 0.0
+   },
+   {
+    "id": "s",
+    "kind": "box",
+    "label": "Strategy",
+    "x": 1.8,
+    "z": 2.0
+   },
+   {
+    "id": "o",
+    "kind": "box",
+    "label": "Observer subject",
+    "x": 3.6,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "screen",
+    "label": "Listener",
+    "x": 5.4,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "screen",
+    "label": "Listener",
+    "x": 5.4,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "c",
+      "f"
+     ]
+    ],
+    "text": "Factory: one place decides which object to create.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "s"
+     ]
+    ],
+    "text": "Strategy: swap an algorithm without changing the caller.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "o",
+      "a"
+     ],
+     [
+      "o",
+      "b"
+     ]
+    ],
+    "text": "Observer: listeners are told when something changes.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "o"
+     ]
+    ],
+    "text": "Use a pattern only when it removes a real problem.",
+    "down": []
+   }
+  ]
+ },
+ "conc": {
+  "nodes": [
+   {
+    "id": "a",
+    "kind": "worker",
+    "label": "Thread A",
+    "x": 0.0,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "worker",
+    "label": "Thread B",
+    "x": 0.0,
+    "z": 2.0
+   },
+   {
+    "id": "l",
+    "kind": "lock",
+    "label": "Lock",
+    "x": 2.0,
+    "z": 1.0
+   },
+   {
+    "id": "v",
+    "kind": "db",
+    "label": "Shared counter",
+    "x": 4.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "a",
+      "v"
+     ],
+     [
+      "b",
+      "v"
+     ]
+    ],
+    "text": "Both read 5, both write 6. One update is lost.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "l",
+      "v"
+     ]
+    ],
+    "text": "With a lock, A goes first.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "b",
+      "l"
+     ]
+    ],
+    "text": "B waits for the lock to be free.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "b",
+      "l",
+      "v"
+     ]
+    ],
+    "text": "The result is 7. Take locks in one order to avoid deadlock.",
+    "down": []
+   }
+  ]
+ },
+ "parking": {
+  "nodes": [
+   {
+    "id": "c",
+    "kind": "phone",
+    "label": "Car",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "g",
+    "kind": "gate",
+    "label": "Entry gate",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "m",
+    "kind": "server",
+    "label": "Spot manager",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "box",
+    "label": "Spots",
+    "x": 4.5,
+    "z": 0.0
+   },
+   {
+    "id": "t",
+    "kind": "doc",
+    "label": "Ticket",
+    "x": 4.5,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "c",
+      "g",
+      "m"
+     ]
+    ],
+    "text": "A car arrives and asks for a spot.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "m",
+      "s"
+     ]
+    ],
+    "text": "A free spot of the right size is chosen and locked, so two cars cannot get it.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "m",
+      "t",
+      "g",
+      "c"
+     ]
+    ],
+    "text": "A ticket records the time and spot.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "g",
+      "m",
+      "t"
+     ]
+    ],
+    "text": "On exit, compute the fee, free the spot and handle a lost ticket.",
+    "down": []
+   }
+  ]
+ },
+ "lru": {
+  "nodes": [
+   {
+    "id": "c",
+    "kind": "user",
+    "label": "Caller",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "h",
+    "kind": "doc",
+    "label": "Hash map",
+    "x": 2.0,
+    "z": 0.0
+   },
+   {
+    "id": "n",
+    "kind": "box",
+    "label": "Newest",
+    "x": 2.0,
+    "z": 2.0
+   },
+   {
+    "id": "m",
+    "kind": "box",
+    "label": "Middle",
+    "x": 3.5,
+    "z": 2.0
+   },
+   {
+    "id": "o",
+    "kind": "box",
+    "label": "Oldest",
+    "x": 5.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "c",
+      "h"
+     ]
+    ],
+    "text": "The map finds an item in constant time.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "h",
+      "n"
+     ]
+    ],
+    "text": "A used item moves to the front of the linked list.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "n",
+      "m",
+      "o"
+     ]
+    ],
+    "text": "The order from newest to oldest is kept by the list.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "h"
+     ]
+    ],
+    "text": "When full, drop the oldest from both structures.",
+    "down": [
+     "o"
+    ]
+   }
+  ]
+ },
+ "urlshort": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "User",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "server",
+    "label": "API",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "k",
+    "kind": "gate",
+    "label": "Key generator",
+    "x": 2.5,
+    "z": 3.0
+   },
+   {
+    "id": "c",
+    "kind": "cache",
+    "label": "Cache",
+    "x": 3.5,
+    "z": 0.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Database",
+    "x": 3.5,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "a",
+      "k"
+     ]
+    ],
+    "text": "Create: a unique short code is generated.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "d"
+     ]
+    ],
+    "text": "Store code and long address.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "a",
+      "c",
+      "a",
+      "u"
+     ]
+    ],
+    "text": "Visit: popular codes are answered from the cache and redirected.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "d",
+      "a",
+      "c"
+     ]
+    ],
+    "text": "A miss reads the database and fills the cache.",
+    "down": []
+   }
+  ]
+ },
+ "chat": {
+  "nodes": [
+   {
+    "id": "a",
+    "kind": "phone",
+    "label": "Alice",
+    "x": 0.0,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "phone",
+    "label": "Bob",
+    "x": 0.0,
+    "z": 2.0
+   },
+   {
+    "id": "g",
+    "kind": "server",
+    "label": "Chat gateway",
+    "x": 2.0,
+    "z": 1.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Message store",
+    "x": 4.0,
+    "z": 0.0
+   },
+   {
+    "id": "q",
+    "kind": "queue",
+    "label": "Offline queue",
+    "x": 4.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "a",
+      "g"
+     ]
+    ],
+    "text": "Each phone keeps a live connection to a gateway.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "g",
+      "d",
+      "g",
+      "a"
+     ]
+    ],
+    "text": "The message is saved, then Alice gets 'sent'.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "g",
+      "b",
+      "g",
+      "a"
+     ]
+    ],
+    "text": "It is pushed to Bob, whose reply confirms 'delivered'.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "a",
+      "g",
+      "q"
+     ]
+    ],
+    "text": "Bob is offline, so it waits and is sent when he returns.",
+    "down": [
+     "b"
+    ]
+   }
+  ]
+ },
+ "geo": {
+  "nodes": [
+   {
+    "id": "d",
+    "kind": "phone",
+    "label": "Drivers",
+    "x": 0.0,
+    "z": 0.0
+   },
+   {
+    "id": "r",
+    "kind": "user",
+    "label": "Rider",
+    "x": 0.0,
+    "z": 2.0
+   },
+   {
+    "id": "s",
+    "kind": "server",
+    "label": "Location service",
+    "x": 2.0,
+    "z": 1.0
+   },
+   {
+    "id": "i",
+    "kind": "cache",
+    "label": "Grid index",
+    "x": 4.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "d",
+      "s",
+      "i"
+     ]
+    ],
+    "text": "Drivers send positions every few seconds.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "s",
+      "i"
+     ]
+    ],
+    "text": "The map is cut into cells and each driver is filed under a cell.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "r",
+      "s",
+      "i"
+     ]
+    ],
+    "text": "A search looks only at the rider's cell and its neighbours.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "i",
+      "s",
+      "r"
+     ]
+    ],
+    "text": "Candidates are sorted by distance and returned.",
+    "down": []
+   }
+  ]
+ },
+ "feed": {
+  "nodes": [
+   {
+    "id": "w",
+    "kind": "user",
+    "label": "Author",
+    "x": 0.0,
+    "z": 0.0
+   },
+   {
+    "id": "r",
+    "kind": "user",
+    "label": "Reader",
+    "x": 0.0,
+    "z": 2.0
+   },
+   {
+    "id": "p",
+    "kind": "server",
+    "label": "Post service",
+    "x": 1.8,
+    "z": 0.0
+   },
+   {
+    "id": "f",
+    "kind": "queue",
+    "label": "Fan-out",
+    "x": 3.6,
+    "z": 0.0
+   },
+   {
+    "id": "t",
+    "kind": "cache",
+    "label": "Timelines",
+    "x": 3.6,
+    "z": 2.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Posts",
+    "x": 5.4,
+    "z": 0.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "w",
+      "p",
+      "d"
+     ]
+    ],
+    "text": "A post is saved.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "p",
+      "f",
+      "t"
+     ]
+    ],
+    "text": "Fan-out on write: add it to each follower's timeline.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "r",
+      "t",
+      "r"
+     ]
+    ],
+    "text": "Reading a ready timeline is very fast.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "r",
+      "t",
+      "d"
+     ]
+    ],
+    "text": "For celebrities, fetch their posts at read time and merge.",
+    "down": []
+   }
+  ]
+ },
+ "ecommerce": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "Shopper",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "c",
+    "kind": "cache",
+    "label": "Catalogue cache",
+    "x": 1.8,
+    "z": 0.0
+   },
+   {
+    "id": "o",
+    "kind": "server",
+    "label": "Order service",
+    "x": 1.8,
+    "z": 2.0
+   },
+   {
+    "id": "s",
+    "kind": "db",
+    "label": "Stock",
+    "x": 3.6,
+    "z": 1.0
+   },
+   {
+    "id": "q",
+    "kind": "queue",
+    "label": "Order events",
+    "x": 3.6,
+    "z": 2.0
+   },
+   {
+    "id": "p",
+    "kind": "server",
+    "label": "Payment",
+    "x": 5.4,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "c",
+      "u"
+     ]
+    ],
+    "text": "Browsing is served from caches.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "o",
+      "s"
+     ]
+    ],
+    "text": "At checkout, stock is reserved so it cannot be sold twice.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "o",
+      "q",
+      "p"
+     ]
+    ],
+    "text": "Payment is processed with an idempotency key.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "o",
+      "s"
+     ]
+    ],
+    "text": "Payment fails, so a compensating step releases the stock.",
+    "down": [
+     "p"
+    ]
+   }
+  ]
+ },
+ "notify": {
+  "nodes": [
+   {
+    "id": "e",
+    "kind": "server",
+    "label": "Event source",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "q",
+    "kind": "queue",
+    "label": "Queue",
+    "x": 1.8,
+    "z": 1.0
+   },
+   {
+    "id": "w",
+    "kind": "worker",
+    "label": "Sender",
+    "x": 3.6,
+    "z": 1.0
+   },
+   {
+    "id": "p",
+    "kind": "cloud",
+    "label": "Push provider",
+    "x": 5.4,
+    "z": 0.0
+   },
+   {
+    "id": "m",
+    "kind": "cloud",
+    "label": "SMS and email",
+    "x": 5.4,
+    "z": 2.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Preferences",
+    "x": 3.6,
+    "z": 3.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "e",
+      "q",
+      "w"
+     ]
+    ],
+    "text": "Events are queued so spikes are absorbed.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "w",
+      "d",
+      "w"
+     ]
+    ],
+    "text": "Check preferences, quiet hours and whether it was already sent.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "w",
+      "p"
+     ],
+     [
+      "w",
+      "m"
+     ]
+    ],
+    "text": "Deliver through each channel.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "w",
+      "q",
+      "w",
+      "m"
+     ]
+    ],
+    "text": "A provider fails: retry with backoff or use another channel.",
+    "down": [
+     "p"
+    ]
+   }
+  ]
+ },
+ "netflix": {
+  "nodes": [
+   {
+    "id": "c",
+    "kind": "user",
+    "label": "Creator",
+    "x": 0.0,
+    "z": 0.0
+   },
+   {
+    "id": "s",
+    "kind": "store",
+    "label": "Raw video",
+    "x": 1.5,
+    "z": 0.0
+   },
+   {
+    "id": "t",
+    "kind": "worker",
+    "label": "Transcoder",
+    "x": 3.0,
+    "z": 0.0
+   },
+   {
+    "id": "o",
+    "kind": "store",
+    "label": "Encoded chunks",
+    "x": 4.5,
+    "z": 0.0
+   },
+   {
+    "id": "e",
+    "kind": "cdn",
+    "label": "Edge",
+    "x": 4.5,
+    "z": 2.0
+   },
+   {
+    "id": "v",
+    "kind": "phone",
+    "label": "Viewer",
+    "x": 2.0,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "c",
+      "s"
+     ]
+    ],
+    "text": "The original video is uploaded.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "s",
+      "t",
+      "o"
+     ]
+    ],
+    "text": "Workers encode it into several qualities, in short chunks.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "o",
+      "e"
+     ]
+    ],
+    "text": "Chunks are copied close to viewers.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "v",
+      "e",
+      "v"
+     ]
+    ],
+    "text": "The player picks the quality that fits its connection, chunk by chunk.",
+    "down": []
+   }
+  ]
+ },
+ "kvstore": {
+  "nodes": [
+   {
+    "id": "c",
+    "kind": "user",
+    "label": "Client",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "r",
+    "kind": "gate",
+    "label": "Coordinator",
+    "x": 1.8,
+    "z": 1.0
+   },
+   {
+    "id": "a",
+    "kind": "db",
+    "label": "Replica A",
+    "x": 3.8,
+    "z": 0.0
+   },
+   {
+    "id": "b",
+    "kind": "db",
+    "label": "Replica B",
+    "x": 3.8,
+    "z": 1.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Replica C",
+    "x": 3.8,
+    "z": 2.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "c",
+      "r"
+     ]
+    ],
+    "text": "The key is hashed to find which replicas own it.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "r",
+      "a",
+      "r"
+     ],
+     [
+      "r",
+      "b",
+      "r"
+     ]
+    ],
+    "text": "A write succeeds once W replicas confirm.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "r",
+      "a",
+      "r"
+     ],
+     [
+      "r",
+      "b",
+      "r"
+     ]
+    ],
+    "text": "C is down. With 2 of 3, reads and writes continue.",
+    "down": [
+     "d"
+    ]
+   },
+   {
+    "paths": [
+     [
+      "b",
+      "d"
+     ]
+    ],
+    "text": "C returns and is repaired. If R + W > N, reads meet the latest write.",
+    "down": []
+   }
+  ]
+ },
+ "clickstream": {
+  "nodes": [
+   {
+    "id": "u",
+    "kind": "phone",
+    "label": "Browsers",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "c",
+    "kind": "server",
+    "label": "Collector",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "l",
+    "kind": "queue",
+    "label": "Event log",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "worker",
+    "label": "Stream job",
+    "x": 4.5,
+    "z": 0.0
+   },
+   {
+    "id": "r",
+    "kind": "store",
+    "label": "Raw archive",
+    "x": 4.5,
+    "z": 2.0
+   },
+   {
+    "id": "d",
+    "kind": "screen",
+    "label": "Dashboard",
+    "x": 6.0,
+    "z": 0.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "u",
+      "c",
+      "l"
+     ]
+    ],
+    "text": "Clicks are collected and appended to a log.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "l",
+      "s"
+     ]
+    ],
+    "text": "A stream job counts them in time windows.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "s",
+      "d"
+     ]
+    ],
+    "text": "Dashboards update within seconds.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "l",
+      "r"
+     ]
+    ],
+    "text": "Raw events are archived so results can be recomputed.",
+    "down": []
+   }
+  ]
+ },
+ "interview": {
+  "nodes": [
+   {
+    "id": "a",
+    "kind": "doc",
+    "label": "Requirements",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "b",
+    "kind": "gate",
+    "label": "Estimates",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "c",
+    "kind": "box",
+    "label": "API and data",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "d",
+    "kind": "server",
+    "label": "High-level design",
+    "x": 4.5,
+    "z": 1.0
+   },
+   {
+    "id": "e",
+    "kind": "screen",
+    "label": "Deep dive",
+    "x": 6.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "a",
+      "b"
+     ]
+    ],
+    "text": "Spend a few minutes agreeing what to build, then size it.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "b",
+      "c"
+     ]
+    ],
+    "text": "Define the API and the data model.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "d"
+     ]
+    ],
+    "text": "Draw the main components and follow one request.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "d",
+      "e"
+     ]
+    ],
+    "text": "Go deep on the hardest part, and talk about failures and trade-offs.",
+    "down": []
+   }
+  ]
+ },
+ "mvp": {
+  "nodes": [
+   {
+    "id": "i",
+    "kind": "cloud",
+    "label": "Idea",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "u",
+    "kind": "user",
+    "label": "Target users",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "c",
+    "kind": "box",
+    "label": "Core feature",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "r",
+    "kind": "server",
+    "label": "Release",
+    "x": 4.5,
+    "z": 1.0
+   },
+   {
+    "id": "f",
+    "kind": "screen",
+    "label": "Feedback",
+    "x": 6.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "i",
+      "u"
+     ]
+    ],
+    "text": "Name who has the problem.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "u",
+      "c"
+     ]
+    ],
+    "text": "Build only the one thing that solves it.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "c",
+      "r"
+     ]
+    ],
+    "text": "Release early to a few people.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "r",
+      "f",
+      "c"
+     ]
+    ],
+    "text": "Use what you learn to decide the next step. Leave the rest out.",
+    "down": []
+   }
+  ]
+ },
+ "backend": {
+  "nodes": [
+   {
+    "id": "c",
+    "kind": "phone",
+    "label": "Client",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "v",
+    "kind": "gate",
+    "label": "Validation",
+    "x": 1.5,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "server",
+    "label": "Service logic",
+    "x": 3.0,
+    "z": 1.0
+   },
+   {
+    "id": "r",
+    "kind": "box",
+    "label": "Data layer",
+    "x": 4.5,
+    "z": 1.0
+   },
+   {
+    "id": "d",
+    "kind": "db",
+    "label": "Database",
+    "x": 6.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "c",
+      "v"
+     ]
+    ],
+    "text": "Input is checked at the door.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "v",
+      "s"
+     ]
+    ],
+    "text": "Business rules live in one layer.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "s",
+      "r",
+      "d"
+     ]
+    ],
+    "text": "Only the data layer talks to the database, and migrations version its shape.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "d",
+      "r",
+      "s",
+      "v",
+      "c"
+     ]
+    ],
+    "text": "Errors return clear messages without leaking internals.",
+    "down": []
+   }
+  ]
+ },
+ "projects": {
+  "nodes": [
+   {
+    "id": "p",
+    "kind": "doc",
+    "label": "Pick a project",
+    "x": 0.0,
+    "z": 1.0
+   },
+   {
+    "id": "b",
+    "kind": "worker",
+    "label": "Build",
+    "x": 2.0,
+    "z": 1.0
+   },
+   {
+    "id": "t",
+    "kind": "screen",
+    "label": "Test it",
+    "x": 4.0,
+    "z": 1.0
+   },
+   {
+    "id": "s",
+    "kind": "user",
+    "label": "Show it",
+    "x": 6.0,
+    "z": 1.0
+   }
+  ],
+  "steps": [
+   {
+    "paths": [
+     [
+      "p",
+      "b"
+     ]
+    ],
+    "text": "Choose any project that interests you.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "b",
+      "t"
+     ]
+    ],
+    "text": "Build the smallest working version first.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "t",
+      "b"
+     ]
+    ],
+    "text": "Break it, find the weak point and improve it.",
+    "down": []
+   },
+   {
+    "paths": [
+     [
+      "t",
+      "s"
+     ]
+    ],
+    "text": "Tick it off when you can demonstrate the result.",
+    "down": []
+   }
+  ]
+ }
+}

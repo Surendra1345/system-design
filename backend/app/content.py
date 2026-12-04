@@ -36,6 +36,12 @@ def stages() -> Dict[str, Dict[str, Any]]:
 
 
 @lru_cache
+def scenes() -> Dict[str, Dict[str, Any]]:
+    """One 3D scene per lesson: the things involved and the story told in steps."""
+    return _load("scenes.json")
+
+
+@lru_cache
 def project_ids() -> set:
     return {p["id"] for p in lessons_doc()["projects"]}
 
